@@ -175,10 +175,10 @@ describe("SKPL Table 8.2 Verification — Comprehensive Test Cases (TC-01 to TC-
   });
 
   // TC-21: Ekspor laporan PDF
-  it("TC-21: Ekspor laporan PDF menghasilkan berkas HTML resmi siap cetak KOP UNS", async () => {
+  it("TC-21: Ekspor laporan PDF menghasilkan berkas HTML resmi siap cetak", async () => {
     const report = await buildClassReportHtml();
     expect(report.fileName).toContain(".html");
-    expect(report.content).toContain("Ringkasan Eksekutif Kelas 4A");
+    expect(report.content).toContain("Ringkasan Hasil Belajar Kelas");
   });
 
   // TC-22: Ekspor laporan Excel/CSV

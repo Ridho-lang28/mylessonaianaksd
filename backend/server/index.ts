@@ -2167,45 +2167,46 @@ v1Router.post("/curriculum/request", async (req: Request, res: Response) => {
   let aiEngineUsed = "Template Adaptif Cerdas";
 
   if (geminiApiKey) {
+    const targetGradeLabel = grade ? String(grade).trim() : "Kelas 4 SD";
+    const isLowerTargetGrade =
+      targetGradeLabel.includes("1") ||
+      targetGradeLabel.includes("2") ||
+      targetGradeLabel.includes("3");
+
     try {
-      const prompt = `Anda adalah guru SD kelas 4 yang sangat ramah, hangat, ceria, dan pandai menerangkan pelajaran kepada murid usia 9-10 tahun (${isPkn ? "Pendidikan Pancasila / PKn" : "Bahasa Jawa Muatan Lokal"}).
-Buatkan ringkasan materi pembelajaran yang RAMAH ANAK SD KELAS 4, MUDAH DIPAHAMI, SERU, dan BERMAKNA serta bank kuis tantangan 3 level untuk topik: "${titleStr}" (${chapterStr}).
+      const prompt = `Anda adalah penulis buku teks pelajaran SD (${targetGradeLabel}) untuk mata pelajaran ${isPkn ? "Pendidikan Pancasila (PKn)" : "Bahasa Jawa Muatan Lokal"}.
+Susun ringkasan materi dan soal latihan 3 level untuk topik: "${titleStr}" (${chapterStr}) dengan tujuan belajar: "${goalStr}".
 
-ATURAN SANGAT MUTLAK:
-1. TARGET AUDIENS ADALAH ANAK SD KELAS 4 (USIA 9-10 TAHUN):
-   - Gunakan gaya bahasa yang ceria, hangat, dan bersahabat seperti guru SD teladan yang menyapa muridnya ("Hai Adik-adik Pintar!", "Tahukah kalian?").
-   - DILARANG KERAS MENGGUNAKAN JARGON BIROKRASI / AKADEMIS TINGKAT KULIAH seperti: "secara konseptual", "landasan filosofis", "character building", "proses pembentukan karakter utama", "pedoman moral insan", "garis siku pengukur tegak lurus", dll.
-   - Gunakan contoh konkret yang akrab dengan keseharian anak SD: pertemanan di kelas, bermain bersama, piket kebersihan, upacara bendera, membantu orang tua di rumah.
-2. DILARANG KERAS MENGGUNAKAN SIMBOL EMOJI APAPUN (Gunakan HANYA teks bersih biasa tanpa emoji!).
-3. PERTANYAAN KUIS HARUS SUBSTANTIF MENGUJI ISI MATERI DAN CONTOH KASUS NYATA:
-   - DILARANG MEMBUAT PERTANYAAN TENTANG "TUJUAN PEMBELAJARAN" seperti: "Apa intisari dan pemahaman pokok...", "Mengapa siswa SD perlu mempelajari materi ini sejak dini?", "Apa tujuan kita mempelajari...".
-   - PERTANYAAN HARUS MENGUJI: Arti kata/makna simbol, contoh sikap terpuji saat bermain/belajar, apa yang harus dilakukan jika menghadapi situasi konkret di sekolah atau rumah, dan pesan budi pekerti.
-   - Level 1 (Mudah): Pemahaman istilah dasar, simbol penting, atau arti kata dalam materi (+10 Poin).
-   - Level 2 (Sedang): Penerapan sikap baik nyata di sekolah atau bersama teman (+20 Poin).
-   - Level 3 (Tantangan): Cerita studi kasus pertemanan, pemecahan masalah bersama, dan menjaga kerukunan (+30 Poin).
-
-Wajib menghasilkan 6 bagian materi terstruktur berikut:
-1. Pengertian dan Asal-Usul: (Jelaskan arti materi dengan bahasa ramah anak SD kelas 4)
-2. Hal Penting yang Perlu Diketahui: (Simbol, nilai Pancasila/budaya, dan hal utama yang dipelajari)
-3. Alasan Kita Perlu Tahu: (Mengapa materi ini penting agar kita rukun, damai, dan kompak)
-4. Contoh Sikap Nyata di Sekolah: (Tindakan baik dan terpuji di ruang kelas atau saat bermain)
-5. Pengamalan di Rumah dan Warga: (Tindakan baik bersama orang tua, saudara, dan tetangga)
-6. Pesan Kebaikan Budi Pekerti: (Nasihat moral pembentukan karakter anak hebat yang berbudi luhur)
+ATURAN PENULISAN (AGAR ALAMI, MENDIDIK, DAN TIDAK TERASA TEMPLATE AI):
+1. GAYA BAHASA BUKU PELAJARAN ASLI (${targetGradeLabel}):
+   - Langsung jelaskan inti materi secara jelas, hangat, dan mengalir tanpa sapaan klise berulang seperti "Halo Adik-adik Pintar!", "Adik-adik hebat", atau "Tahukah kalian?".
+   - ${isLowerTargetGrade ? "Untuk kelas rendah (Kelas 1-3), pakai kalimat pendek (maksimal 12-15 kata per kalimat), kata-kata konkret sehari-hari, dan fokus pada 4-5 poin pokok yang paling mudah dicerna." : "Untuk kelas tinggi (Kelas 4-6), jelaskan konsep, sebab-akibat, fakta/sejarah (bila ada), serta penerapannya secara runtut dalam 5-6 poin."}
+   - Hindari kalimat normatif kosong yang diulang-ulang (seperti "agar tercipta suasana rukun, damai, dan berbudi pekerti luhur"). Tulis fakta, istilah asli, dan contoh situasi nyata yang spesifik ke topik "${titleStr}".
+   - Dilarang memakai emoji atau simbol dekoratif apa pun.
+2. STRUKTUR POIN MATERI DINAMIS:
+   - Buat 5 sampai 6 poin materi dengan format "Subjudul Spesifik: Isi penjelasan...".
+   - Buat subjudul yang benar-benar sesuai isi topik "${titleStr}" (JANGAN memakai label kaku yang sama di semua bab seperti "Alasan Kita Perlu Tahu" atau "Pesan Budi Pekerti Luhur").
+3. KUALITAS SOAL KUIS (PENTING!):
+   - Soal harus menguji pemahaman isi materi di atas, bukan menanyakan "apa tujuan belajar materi ini".
+   - Keempat pilihan jawaban harus MASUK AKAL dan masih berkaitan dengan topik (misal konsep yang sering tertukar atau kesalahan pemahaman umum), BUKAN pilihan ekstrem/konyol seperti "mengejek teman" atau "mencoret dinding".
+   - Acak posisi jawaban benar (nilai "correctOption" bervariasi antara 0, 1, 2, dan 3 — jangan selalu 0).
+   - Level 1 (Mudah): Arti istilah, fakta dasar, atau simbol utama (+10 Poin).
+   - Level 2 (Sedang): Penerapan konsep pada situasi sehari-hari di sekolah/rumah (+20 Poin).
+   - Level 3 (Tantangan): Analisis kasus atau perbandingan dua sikap/konsep (+30 Poin).
 
 Hasilkan HANYA format JSON valid berikut (tanpa markdown backtick):
 {
   "ragSummary": [
-    "Pengertian dan Asal-Usul: ...",
-    "Landasan Nilai dan Hal Penting: ...",
-    "Alasan Kita Perlu Tahu: ...",
-    "Contoh Sikap Nyata di Sekolah: ...",
-    "Pengamalan di Rumah dan Warga: ...",
-    "Pesan Budi Pekerti Luhur: ..."
+    "Pengertian ...: ...",
+    "...: ...",
+    "...: ...",
+    "...: ...",
+    "...: ..."
   ],
   "quizPreview": [
-    "Level 1 (Mudah): Pemahaman istilah dasar dan pengertian utama (+10 Poin)",
-    "Level 2 (Sedang): Penerapan fungsi dan sikap terpuji (+20 Poin)",
-    "Level 3 (Tantangan): Cerita studi kasus dan pemecahan masalah (+30 Poin)"
+    "Level 1 (Mudah): Pemahaman istilah dan konsep dasar (+10 Poin)",
+    "Level 2 (Sedang): Penerapan dalam situasi sehari-hari (+20 Poin)",
+    "Level 3 (Tantangan): Analisis kasus dan penalaran (+30 Poin)"
   ],
   "quizQuestions": {
     "1": [
@@ -2213,14 +2214,14 @@ Hasilkan HANYA format JSON valid berikut (tanpa markdown backtick):
         "id": "q1_1",
         "question": "...",
         "options": ["pilihan A", "pilihan B", "pilihan C", "pilihan D"],
-        "correctOption": 0,
+        "correctOption": 1,
         "hint": "..."
       },
       {
         "id": "q1_2",
         "question": "...",
         "options": ["pilihan A", "pilihan B", "pilihan C", "pilihan D"],
-        "correctOption": 0,
+        "correctOption": 2,
         "hint": "..."
       }
     ],
@@ -2236,7 +2237,7 @@ Hasilkan HANYA format JSON valid berikut (tanpa markdown backtick):
         "id": "q2_2",
         "question": "...",
         "options": ["pilihan A", "pilihan B", "pilihan C", "pilihan D"],
-        "correctOption": 0,
+        "correctOption": 3,
         "hint": "..."
       }
     ],
@@ -2245,35 +2246,57 @@ Hasilkan HANYA format JSON valid berikut (tanpa markdown backtick):
         "id": "q3_1",
         "question": "...",
         "options": ["pilihan A", "pilihan B", "pilihan C", "pilihan D"],
-        "correctOption": 0,
+        "correctOption": 2,
         "hint": "..."
       },
       {
         "id": "q3_2",
         "question": "...",
         "options": ["pilihan A", "pilihan B", "pilihan C", "pilihan D"],
-        "correctOption": 0,
+        "correctOption": 1,
         "hint": "..."
       }
     ]
   }
 }`;
 
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiApiKey}`;
-      const geminiRes = await fetch(geminiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" },
-        }),
-      });
+      const candidateModels = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3-flash-preview",
+      ];
 
-      if (geminiRes.ok) {
-        const geminiData = await geminiRes.json();
+      let geminiData: any = null;
+      let usedModelName = "Gemini 3.5 Flash-Lite";
+
+      for (const modelId of candidateModels) {
+        try {
+          const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${geminiApiKey}`;
+          const geminiRes = await fetch(geminiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json" },
+            }),
+            signal: AbortSignal.timeout(20000),
+          });
+
+          if (geminiRes.ok) {
+            geminiData = await geminiRes.json();
+            usedModelName = modelId;
+            break;
+          }
+        } catch {
+          // Lanjutkan ke model fallback berikutnya
+        }
+      }
+
+      if (geminiData) {
         const jsonText = geminiData.candidates?.[0]?.content?.parts?.[0]?.text;
         if (jsonText) {
-          const parsed = JSON.parse(jsonText);
+          const cleanedJson = jsonText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+          const parsed = JSON.parse(cleanedJson);
           if (Array.isArray(parsed.ragSummary) && parsed.ragSummary.length > 0) {
             generatedModule.ragSummary = parsed.ragSummary.map((item: string) =>
               item
@@ -2304,7 +2327,7 @@ Hasilkan HANYA format JSON valid berikut (tanpa markdown backtick):
           ) {
             generatedModule.quizQuestions = parsed.quizQuestions;
           }
-          aiEngineUsed = "Google Gemini 1.5 Flash (API Asli)";
+          aiEngineUsed = `Google Gemini (${usedModelName}) - API Asli`;
         }
       }
     } catch (err) {
@@ -2381,7 +2404,7 @@ v1Router.get("/ai/status", (_req: Request, res: Response) => {
   return res.json({
     success: true,
     ai_configured: isConfigured,
-    model: "Google Gemini 1.5 Flash",
+    model: "Google Gemini 3.5 Flash-Lite",
     message: isConfigured
       ? "API Key Gemini terdeteksi dan aktif di sistem."
       : "API Key Gemini belum disetel di file .env. Sistem berjalan dengan template adaptif cerdas.",

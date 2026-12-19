@@ -33,6 +33,7 @@ import { Route, Routes } from "react-router-dom";
 const KuisAdaptifPage = lazy(() => import("@/views/KuisAdaptifPage"));
 const PelajarDashboardPage = lazy(() => import("@/views/PelajarDashboardPage"));
 const PengajarDashboardPage = lazy(() => import("@/views/PengajarDashboardPage"));
+const Game3DStandalonePage = lazy(() => import("@/views/Game3DStandalonePage"));
 
 export default function App() {
   return (
@@ -46,6 +47,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/game-3d" element={<Game3DStandalonePage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardLayout />}>

@@ -5,8 +5,10 @@
     "email": "guru@gmail.com",
     "passwordHash": "$2b$10$BQAs/zf9USBLw6cTBPfvYexbezm3xg6.KglHj9Vill6BOAUX2CvE.",
     "role": "pengajar",
-    "nimNip": "198503152010012004",
-    "institution": "SD Negeri 1 Madiun"
+    "nimNip": "SD-Kelas6-01",
+    "institution": "SD Negeri 1 Madiun",
+    "kelas": "Kelas 6",
+    "noAbsen": "01"
   },
   {
     "id": "usr_teacher_darmawan",
@@ -23,14 +25,14 @@
     "email": "ghandur@gmail.com",
     "passwordHash": "$2b$10$b7Lae1RcP7xSmXNU2X0OHeXpkmxMUyyRGnbA97LbnSJgbQYdE18q2",
     "role": "pelajar",
-    "nimNip": "SD-Kelas1-01",
+    "nimNip": "SD-Kelas2-01",
     "institution": "SD Negeri 1 Madiun",
-    "kelas": "Kelas 1",
+    "kelas": "Kelas 2",
     "noAbsen": "01",
-    "points": 2925,
+    "points": 360,
     "materialScore": 0,
     "quizScore": 100,
-    "gamePoints": 2925,
+    "gamePoints": 360,
     "weakness": {
       "chapterId": "pkn-sila3",
       "chapterName": "Pendidikan Pancasila (Makna Sila Ke-3)",
@@ -42,34 +44,14 @@
     },
     "chapterScores": {
       "pkn-sila3": {
-        "points": 1405,
-        "gamePoints": 1405,
+        "points": 60,
+        "gamePoints": 60,
         "quizScore": 100,
         "status": "tuntas"
       },
-      "pkn-gotongroyong": {
-        "points": 170,
-        "gamePoints": 170,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      },
-      "pkn-kls1-simbol": {
-        "points": 1160,
-        "gamePoints": 1160,
-        "quizScore": 0,
-        "status": "tuntas"
-      },
-      "pkn-1795353305533": {
-        "points": 90,
-        "gamePoints": 90,
+      "pkn-kls2-aturan": {
+        "points": 120,
+        "gamePoints": 120,
         "quizScore": 0,
         "status": "tuntas"
       }
@@ -85,10 +67,10 @@
     "institution": "SD Negeri 1 Madiun",
     "kelas": "Kelas 1",
     "noAbsen": "01",
-    "points": 310,
+    "points": 0,
     "materialScore": 180,
-    "quizScore": 85,
-    "gamePoints": 310,
+    "quizScore": 0,
+    "gamePoints": 0,
     "weakness": {
       "chapterId": "bjawa-kewan",
       "chapterName": "Basa Jawa (Jeneng Anak Kewan)",
@@ -98,28 +80,7 @@
       "status": "tuntas",
       "message": "Bagus sekali! Penguasaan materi jeneng anak kewan wis tuntas kanti biji becik (85%)!"
     },
-    "chapterScores": {
-      "pkn-sila3": {
-        "points": 310,
-        "gamePoints": 310,
-        "quizScore": 85,
-        "status": "tuntas"
-      },
-      "pkn-gotongroyong": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      }
-    }
+    "chapterScores": {}
   },
   {
     "id": "usr_budi",
@@ -131,10 +92,10 @@
     "institution": "SD Negeri 1 Madiun",
     "kelas": "Kelas 2",
     "noAbsen": "01",
-    "points": 260,
+    "points": 0,
     "materialScore": 140,
-    "quizScore": 80,
-    "gamePoints": 260,
+    "quizScore": 0,
+    "gamePoints": 0,
     "weakness": {
       "chapterId": "pkn-aturan",
       "chapterName": "Pendidikan Pancasila (Aturan di Rumah & Sekolah)",
@@ -144,28 +105,7 @@
       "status": "tuntas",
       "message": "Hebat! Pemahaman tentang tata tertib sekolah sudah tuntas KKTP (80%)."
     },
-    "chapterScores": {
-      "pkn-sila3": {
-        "points": 260,
-        "gamePoints": 260,
-        "quizScore": 80,
-        "status": "tuntas"
-      },
-      "pkn-gotongroyong": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      }
-    }
+    "chapterScores": {}
   },
   {
     "id": "usr_1794323223897",
@@ -188,29 +128,8 @@
     "kelas": "Kelas 4",
     "noAbsen": "01",
     "gamePoints": 0,
-    "chapterScores": {
-      "pkn-sila3": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 80,
-        "status": "tuntas",
-        "weaknessNote": "Pengamalan nilai persatuan dan gotong royong di lingkungan sekolah."
-      },
-      "pkn-gotongroyong": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      }
-    }
+    "chapterScores": {},
+    "quizScore": 0
   },
   {
     "id": "usr_1794323231217",
@@ -242,29 +161,8 @@
     "kelas": "Kelas 4",
     "noAbsen": "01",
     "gamePoints": 0,
-    "chapterScores": {
-      "pkn-sila3": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 80,
-        "status": "tuntas",
-        "weaknessNote": "Pengamalan nilai persatuan dan gotong royong di lingkungan sekolah."
-      },
-      "pkn-gotongroyong": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      }
-    }
+    "chapterScores": {},
+    "quizScore": 0
   },
   {
     "id": "usr_1794324988504",
@@ -285,9 +183,9 @@
     "institution": "SD Negeri 1 Madiun",
     "kelas": "Kelas 4",
     "noAbsen": "01",
-    "points": 380,
-    "gamePoints": 380,
-    "quizScore": 90,
+    "points": 0,
+    "gamePoints": 0,
+    "quizScore": 0,
     "weakness": {
       "chapterId": "pkn-bhinneka",
       "chapterName": "Pendidikan Pancasila (Bhinneka Tunggal Ika)",
@@ -297,28 +195,7 @@
       "status": "tuntas",
       "message": "Bagus sekali! Evaluasi belajar dan kuis adaptifmu tuntas dengan capaian 90%!"
     },
-    "chapterScores": {
-      "pkn-sila3": {
-        "points": 380,
-        "gamePoints": 380,
-        "quizScore": 90,
-        "status": "tuntas"
-      },
-      "pkn-gotongroyong": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      }
-    }
+    "chapterScores": {}
   },
   {
     "id": "usr_ahmad",
@@ -330,9 +207,9 @@
     "institution": "SD Negeri 1 Madiun",
     "kelas": "Kelas 4",
     "noAbsen": "02",
-    "points": 190,
-    "gamePoints": 190,
-    "quizScore": 50,
+    "points": 0,
+    "gamePoints": 0,
+    "quizScore": 0,
     "weakness": {
       "chapterId": "bjawa-unggahungguh",
       "chapterName": "Pelajaran Bahasa Jawa (Unggah-Ungguh Basa)",
@@ -342,28 +219,7 @@
       "status": "remedial",
       "message": "Nilai evaluasi di Pelajaran Bahasa Jawa (Unggah-Ungguh Basa) masih di bawah Kriteria Ketuntasan (KKTP: 50%). Silakan pelajari kembali bersama Robot Pintar."
     },
-    "chapterScores": {
-      "pkn-sila3": {
-        "points": 190,
-        "gamePoints": 190,
-        "quizScore": 50,
-        "status": "remedial"
-      },
-      "pkn-gotongroyong": {
-        "points": 0,
-        "gamePoints": 0,
-        "quizScore": 0,
-        "status": "tuntas",
-        "weaknessNote": "Kerja sama sukarela membersihkan lingkungan."
-      },
-      "bjawa-unggahungguh": {
-        "points": 90,
-        "gamePoints": 90,
-        "quizScore": 50,
-        "status": "remedial",
-        "weaknessNote": "Beda ragam basa ngoko lugu lan krama alus marang guru."
-      }
-    }
+    "chapterScores": {}
   },
   {
     "id": "usr_1794660062401",
@@ -391,7 +247,7 @@
     "role": "pelajar",
     "nimNip": "SD-Kelas6-01",
     "institution": "SD Negeri 1 Madiun",
-    "points": 200,
+    "points": 0,
     "weakness": {
       "chapterId": "pkn-sila3",
       "chapterName": "Pelajaran PKn (Makna Sila Ke-3)",
@@ -402,6 +258,117 @@
       "message": "Selamat belajar! Belum ada catatan remedial pada akunmu. Mulai eksplorasi belajarmu dari modul utama Makna Lambang Sila Ke-3 bersama Robot Pintar!"
     },
     "kelas": "Kelas 6",
-    "noAbsen": "01"
+    "noAbsen": "01",
+    "gamePoints": 0,
+    "quizScore": 0,
+    "chapterScores": {}
+  },
+  {
+    "id": "usr_1795450355575",
+    "name": "Guru Uji 1795450355575",
+    "email": "guru_uji_1795450355575@gmail.com",
+    "passwordHash": "$2b$10$lAQ2M8iOwWlSOksiI5TSFOma6L/sOKAWMqXwKUI9JmpzOUTz6txzG",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1795450459386",
+    "name": "Guru Uji 1795450459386",
+    "email": "guru_uji_1795450459386@gmail.com",
+    "passwordHash": "$2b$10$4WaCYsgNcTB8fVcMOwdr4.7IMUo.ecnypZTztKQdakwm9snLVeaC2",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1795450498990",
+    "name": "Guru Uji 1795450498990",
+    "email": "guru_uji_1795450498990@gmail.com",
+    "passwordHash": "$2b$10$RAgQBCgCX.Iov0GwgDsdP.7pB9M6.v0sxICZKE0LXJDFRKMh/V12u",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1795459709194",
+    "name": "Guru Uji 1795459709194",
+    "email": "guru_uji_1795459709194@gmail.com",
+    "passwordHash": "$2b$10$68v6TZySICpsTxUuHGF8Ou1pjSTP97.kQvNWNRpWVNzZOvFdXiaS.",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1795964073699",
+    "name": "Guru Uji 1795964073699",
+    "email": "guru_uji_1795964073699@gmail.com",
+    "passwordHash": "$2b$10$hFsXWrNJc3MrIzmlcaor9edu4hLK/DIv7p8W/ZhshfCgAHx9QdNeK",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1796022587971",
+    "name": "Guru Uji 1796022587971",
+    "email": "guru_uji_1796022587971@gmail.com",
+    "passwordHash": "$2b$10$wzKX1b71LDCEAYUHFb4ETunVOdzRymp5HKlbfoJpu.UJL.wVy1X/e",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1796555251292",
+    "name": "Guru Uji 1796555251292",
+    "email": "guru_uji_1796555251292@gmail.com",
+    "passwordHash": "$2b$10$QBgxaADfm2ASVWe0uCMjrerGNKNJLWPtgHD0Fnr8iKWpdwHlsvl3y",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1796558709866",
+    "name": "Guru Uji 1796558709866",
+    "email": "guru_uji_1796558709866@gmail.com",
+    "passwordHash": "$2b$10$OZPFXPYCVkJtnm29WopV2u8b4bsL4vqHf5V1a4/D5r3ebzVn3Sf.O",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1797245015212",
+    "name": "Guru Uji 1797245015212",
+    "email": "guru_uji_1797245015212@gmail.com",
+    "passwordHash": "$2b$10$E4ir5bbgDD2BBjOAK1djA.V5bNGewfiPb4Ag4ix6dB8JHI2aGp.g2",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1797672297379",
+    "name": "Guru Uji 1797672297379",
+    "email": "guru_uji_1797672297379@gmail.com",
+    "passwordHash": "$2b$10$yFB53MIQdJDBu0ixisx28eDUMVoGyeoJt.8oWUXGQX8dUHfqyjHP2",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1797672317820",
+    "name": "Guru Uji 1797672317820",
+    "email": "guru_uji_1797672317820@gmail.com",
+    "passwordHash": "$2b$10$0w0w6kPvqzjPpQNEIWisZOPAcbs2KKCyHSN6PEBiycvQffC7b7QzW",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1797689758867",
+    "name": "Guru Uji 1797689758867",
+    "email": "guru_uji_1797689758867@gmail.com",
+    "passwordHash": "$2b$10$6kd.aUvL6VOAWQbvupG9Oua4h0QSzYPlxFIMqY08CohqJZu2PBiu2",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
   }
 ]

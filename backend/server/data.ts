@@ -3416,6 +3416,9 @@ export async function buildClassReportCsv() {
   const summary = await getClassSummary();
   const chapters = await getChapterProgress();
   const students = await getStudentsNeedingHelp();
+  const rankedStudents = (await getRegisteredStudents())
+    .slice()
+    .sort((a, b) => (b.gamePoints ?? b.points ?? 0) - (a.gamePoints ?? a.points ?? 0));
 
   const rows: (string | number)[][] = [];
   rows.push(["LAPORAN REKAPITULASI HASIL EVALUASI BELAJAR SISWA"]);
@@ -3423,47 +3426,59 @@ export async function buildClassReportCsv() {
   rows.push(["Kelas", "Kelas 4 (Tahun Ajaran 2025/2026)"]);
   rows.push(["Mata Pelajaran", "Pendidikan Pancasila (PKn) & Bahasa Jawa (Muatan Lokal)"]);
   rows.push(["Guru Kelas", "Bpk. Darmawan, S.Pd.SD (NIP. 198506122010011012)"]);
-  rows.push(["Integrasi Materi", "API SIBI Kemdikbudristek & Repositori Mulok Disdikbud"]);
+  rows.push(["Sumber Kurikulum", "Kurikulum Merdeka & Muatan Lokal Jawa"]);
   rows.push(["Waktu Ekspor", new Date().toLocaleString("id-ID")]);
   rows.push([]);
-  rows.push(["I. RINGKASAN EKSEKUTIF KELAS"]);
-  rows.push(["Total Siswa Terdaftar", `${summary.totalStudents} Siswa SD`]);
-  rows.push(["Rata-Rata Pemahaman Kelas (%)", `${summary.averageComprehension}%`]);
+  rows.push(["I. RINGKASAN HASIL BELAJAR KELAS"]);
+  rows.push(["Jumlah Siswa Terdaftar", `${summary.totalStudents} Siswa`]);
+  rows.push(["Rata-Rata Capaian Kelas (%)", `${summary.averageComprehension}%`]);
   rows.push([
-    "Modul Aktif Terintegrasi API",
-    `${summary.activeModules} Modul Resmi (Kurikulum Merdeka & Mulok Jawa)`,
+    "Jumlah Materi Aktif",
+    `${summary.activeModules} Materi (Kurikulum Merdeka & Mulok Jawa)`,
   ]);
-  rows.push(["Siswa Perlu Bimbingan Remedial", `${summary.studentsNeedingIntervention} Siswa`]);
+  rows.push(["Siswa Perlu Pendampingan", `${summary.studentsNeedingIntervention} Siswa`]);
   rows.push([]);
   rows.push(["II. CAPAIAN PEMAHAMAN PER BAB (PKn & BAHASA JAWA)"]);
   rows.push(["Mata Pelajaran & Bab", "Persentase (%)", "Kategori Ketuntasan"]);
   for (const c of chapters) {
     const status =
       c.percent >= 75
-        ? "Tuntas (Pemahaman Sangat Baik)"
+        ? "Tuntas (Sangat Baik)"
         : c.percent >= 70
-          ? "Tuntas (Pemahaman Baik)"
-          : "Perlu Bimbingan / Remedial";
+          ? "Tuntas (Baik)"
+          : "Perlu Bimbingan";
     rows.push([c.name, `${c.percent}%`, status]);
   }
   rows.push([]);
-  rows.push(["III. DAFTAR SISWA DALAM PROGRAM BIMBINGAN REMEDIAL"]);
-  rows.push(["Nama Siswa", "Materi Terkendala", "Hasil Kuis", "Rencana Tindak Lanjut Guru"]);
+  rows.push(["III. DAFTAR SISWA PERLU PENDAMPINGAN BELAJAR"]);
+  rows.push(["Nama Siswa", "Materi Perlu Penguatan", "Hasil Kuis", "Tindak Lanjut Guru"]);
   for (const s of students) {
     rows.push([
       s.name,
       s.chapter,
       `${s.score}/${s.outOf}`,
-      "Diberikan ringkasan materi audio robot & latihan soal pemahaman dasar Level 1",
+      "Pendampingan baca ulang materi inti dan latihan soal dasar bertahap",
     ]);
   }
   rows.push([]);
-  rows.push(["IV. REKAPITULASI PRESTASI & KEAKTIFAN BELAJAR SISWA KELAS 4A"]);
-  rows.push(["Peringkat", "NISN / Nama Siswa", "Skor Poin", "Predikat"]);
-  rows.push(["1", "Raditya Pratama (NISN: 0148291023)", "430 Poin", "Sangat Memuaskan (A)"]);
-  rows.push(["2", "Budi Santoso (NISN: 0148291045)", "360 Poin", "Baik (B+)"]);
-  rows.push(["3", "Siti Aminah (NISN: 0148291078)", "310 Poin", "Baik (B)"]);
-  rows.push(["4", "Ahmad Fauzi (NISN: 0148291089)", "270 Poin", "Cukup Baik (B-)"]);
+  rows.push(["IV. REKAPITULASI PERINGKAT & KEAKTIFAN BELAJAR SISWA"]);
+  rows.push(["Peringkat", "NISN / Nama Siswa", "Kelas", "Total Poin", "Predikat"]);
+  if (rankedStudents.length === 0) {
+    rows.push(["-", "Belum ada data siswa terdaftar", "-", "0", "-"]);
+  } else {
+    rankedStudents.forEach((u, idx) => {
+      const pts = u.gamePoints ?? u.points ?? 0;
+      const predikat =
+        pts >= 300 ? "Sangat Baik (A)" : pts >= 150 ? "Baik (B)" : pts > 0 ? "Cukup (C)" : "Belum Dinilai";
+      rows.push([
+        idx + 1,
+        `${u.name}${u.nimNip ? ` (NISN: ${u.nimNip})` : ""}`,
+        u.kelas || "-",
+        `${pts} Poin`,
+        predikat,
+      ]);
+    });
+  }
 
   const csv = rows
     .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
@@ -4409,6 +4424,9 @@ export async function buildClassReportHtml(): Promise<{ fileName: string; conten
   const summary = await getClassSummary();
   const chapters = await getChapterProgress();
   const students = await getStudentsNeedingHelp();
+  const rankedStudents = (await getRegisteredStudents())
+    .slice()
+    .sort((a, b) => (b.gamePoints ?? b.points ?? 0) - (a.gamePoints ?? a.points ?? 0));
   const dateStr = new Date().toLocaleDateString("id-ID", {
     weekday: "long",
     year: "numeric",
@@ -4420,70 +4438,78 @@ export async function buildClassReportHtml(): Promise<{ fileName: string; conten
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <title>Laporan Hasil Analitik Pembelajaran - ExplainMyLesson AI</title>
+  <title>Laporan Rekapitulasi Evaluasi Belajar Siswa</title>
   <style>
     @media print {
-      body { margin: 1.5cm; }
+      body { margin: 1.5cm; padding: 0; }
       .no-print { display: none; }
     }
     body {
       font-family: 'Times New Roman', Times, serif;
-      color: #111;
-      line-height: 1.5;
-      padding: 30px;
-      max-width: 900px;
+      color: #111827;
+      line-height: 1.45;
+      padding: 28px;
+      max-width: 860px;
       margin: 0 auto;
     }
     .kop {
-      border-bottom: 3px double #000;
-      padding-bottom: 15px;
-      margin-bottom: 25px;
+      border-bottom: 3px double #111;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
       text-align: center;
     }
-    .kop h3 { margin: 0; font-size: 16pt; text-transform: uppercase; font-weight: bold; }
-    .kop h2 { margin: 4px 0; font-size: 18pt; text-transform: uppercase; font-weight: bold; }
-    .kop p { margin: 2px 0; font-size: 10.5pt; font-family: Arial, sans-serif; }
-    .title { text-align: center; margin: 20px 0; }
-    .title h1 { font-size: 14pt; text-decoration: underline; margin-bottom: 4px; text-transform: uppercase; }
-    .title p { font-size: 11pt; margin: 0; font-style: italic; }
+    .kop h3 { margin: 0; font-size: 13pt; text-transform: uppercase; font-weight: bold; }
+    .kop h2 { margin: 3px 0; font-size: 16pt; text-transform: uppercase; font-weight: bold; }
+    .kop p { margin: 2px 0; font-size: 9.5pt; font-family: Arial, sans-serif; color: #374151; }
+    .title { text-align: center; margin: 18px 0 20px; }
+    .title h1 { font-size: 13pt; text-decoration: underline; margin: 0 0 4px; text-transform: uppercase; }
+    .title p { font-size: 10pt; margin: 2px 0; font-family: Arial, sans-serif; color: #374151; }
+    .section-title {
+      font-family: Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: bold;
+      margin: 20px 0 6px;
+      color: #111827;
+    }
     .meta-table, .data-table {
       width: 100%;
       border-collapse: collapse;
-      margin: 16px 0;
+      margin: 8px 0 14px;
       font-family: Arial, sans-serif;
-      font-size: 10pt;
+      font-size: 9.5pt;
     }
-    .meta-table td { padding: 4px 8px; vertical-align: top; }
+    .meta-table td { padding: 3px 6px; vertical-align: top; }
     .data-table th, .data-table td {
-      border: 1px solid #333;
-      padding: 8px 12px;
+      border: 1px solid #374151;
+      padding: 7px 10px;
       text-align: left;
     }
     .data-table th {
-      background-color: #f2f2f2;
+      background-color: #f3f4f6;
       font-weight: bold;
+      color: #111827;
     }
-    .badge-warn { color: #b91c1c; font-weight: bold; }
-    .badge-good { color: #15803d; font-weight: bold; }
+    .badge-warn { color: #991b1b; font-weight: bold; }
+    .badge-good { color: #166534; font-weight: bold; }
     .signatures {
-      margin-top: 50px;
+      margin-top: 44px;
       display: flex;
       justify-content: space-between;
       font-family: Arial, sans-serif;
-      font-size: 11pt;
+      font-size: 10pt;
     }
-    .sign-box { text-align: center; width: 250px; }
-    .sign-box .space { height: 75px; }
+    .sign-box { text-align: center; width: 240px; }
+    .sign-box .space { height: 68px; }
     .btn-print {
-      background: #2563eb;
-      color: white;
+      background: #1d4ed8;
+      color: #fff;
       border: none;
-      padding: 10px 20px;
-      font-size: 14px;
-      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 13px;
+      border-radius: 6px;
       cursor: pointer;
-      font-weight: bold;
-      margin-bottom: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
   </style>
 </head>
@@ -4497,18 +4523,18 @@ export async function buildClassReportHtml(): Promise<{ fileName: string; conten
     <h3>DINAS PENDIDIKAN DAN KEBUDAYAAN</h3>
     <h2>SEKOLAH DASAR NEGERI 1 MADIUN</h2>
     <p>Jl. Pahlawan No. 10, Kota Madiun, Jawa Timur | Kode Pos: 63122 | NPSN: 20534120</p>
-    <p>Email: sdn1madiun@kemdikbud.go.id | Akreditasi: A (Amat Baik)</p>
+    <p>Email: sdn1madiun@kemdikbud.go.id | Akreditasi: A</p>
   </div>
 
   <div class="title">
-    <h1>REKAPITULASI HASIL EVALUASI PEMBELAJARAN SISWA SD</h1>
-    <p>Platform Pembelajaran Berbasis AI — Kurikulum Merdeka &amp; Muatan Lokal Jawa</p>
-    <p style="font-weight: bold; margin-top: 4px;">Tahun Ajaran 2025/2026 — Semester Ganjil</p>
+    <h1>LAPORAN REKAPITULASI HASIL EVALUASI BELAJAR SISWA</h1>
+    <p>Kurikulum Merdeka dan Muatan Lokal Bahasa Jawa</p>
+    <p style="font-weight: bold;">Tahun Ajaran 2025/2026 &mdash; Semester Ganjil</p>
   </div>
 
   <table class="meta-table">
     <tr>
-      <td style="width: 220px; font-weight: bold;">Satuan Pendidikan</td>
+      <td style="width: 210px; font-weight: bold;">Satuan Pendidikan</td>
       <td style="width: 10px;">:</td>
       <td>SD Negeri 1 Madiun</td>
     </tr>
@@ -4523,68 +4549,63 @@ export async function buildClassReportHtml(): Promise<{ fileName: string; conten
       <td>Pendidikan Pancasila (PKn) dan Bahasa Jawa (Muatan Lokal)</td>
     </tr>
     <tr>
-      <td style="font-weight: bold;">Guru Kelas / Pengampu</td>
+      <td style="font-weight: bold;">Guru Kelas</td>
       <td>:</td>
       <td>Bpk. Darmawan, S.Pd.SD (NIP. 198506122010011012)</td>
     </tr>
     <tr>
-      <td style="font-weight: bold;">Integrasi Kurikulum</td>
-      <td>:</td>
-      <td>API SIBI Kemdikbudristek RI &amp; Repositori Mulok Disdikbud Provinsi</td>
-    </tr>
-    <tr>
-      <td style="font-weight: bold;">Waktu Cetak Laporan</td>
+      <td style="font-weight: bold;">Tanggal Cetak</td>
       <td>:</td>
       <td>${dateStr}</td>
     </tr>
   </table>
 
-  <h4 style="font-family: Arial, sans-serif; margin-bottom: 6px;">I. Ringkasan Eksekutif Kelas 4A</h4>
+  <div class="section-title">I. Ringkasan Hasil Belajar Kelas</div>
   <table class="data-table">
     <thead>
       <tr>
-        <th>Indikator Metrik</th>
-        <th>Nilai Agregat</th>
-        <th>Standar Ketuntasan</th>
-        <th>Status Evaluasi</th>
+        <th>Komponen</th>
+        <th>Jumlah / Nilai</th>
+        <th>Kriteria Ketuntasan</th>
+        <th>Keterangan</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Total Siswa SD Terdaftar</td>
+        <td>Jumlah Siswa Terdaftar</td>
         <td><strong>${summary.totalStudents} Siswa</strong></td>
-        <td>50 Siswa</td>
-        <td><span class="badge-good">100% Aktif Belajar</span></td>
+        <td>Data Kelas Aktif</td>
+        <td>Terdata pada daftar kelas</td>
       </tr>
       <tr>
-        <td>Rata-Rata Capaian Pemahaman</td>
+        <td>Rata-Rata Capaian Kelas</td>
         <td><strong>${summary.averageComprehension}%</strong></td>
-        <td>≥ 70% (KKTP)</td>
-        <td><span class="badge-good">Memenuhi Standar Ketercapaian</span></td>
+        <td>&ge; 70% (KKTP)</td>
+        <td>${summary.averageComprehension >= 70 ? '<span class="badge-good">Tuntas</span>' : '<span class="badge-warn">Belum Tuntas</span>'}</td>
       </tr>
       <tr>
-        <td>Modul Kurikulum Aktif</td>
-        <td><strong>${summary.activeModules} Modul Resmi API</strong></td>
+        <td>Jumlah Materi Pembelajaran</td>
+        <td><strong>${summary.activeModules} Materi</strong></td>
         <td>Kurikulum Merdeka &amp; Mulok</td>
-        <td><span class="badge-good">Terintegrasi RAG Adaptif</span></td>
+        <td>Telah divalidasi guru</td>
       </tr>
       <tr>
-        <td>Siswa Memerlukan Bimbingan Khusus</td>
+        <td>Siswa Perlu Pendampingan</td>
         <td><strong>${summary.studentsNeedingIntervention} Siswa</strong></td>
         <td>Skor Kuis &lt; 60</td>
-        <td><span class="badge-warn">Program Remedial Terjadwal</span></td>
+        <td>${summary.studentsNeedingIntervention > 0 ? '<span class="badge-warn">Perlu Bimbingan Tambahan</span>' : '<span class="badge-good">Tidak Ada</span>'}</td>
       </tr>
     </tbody>
   </table>
 
-  <h4 style="font-family: Arial, sans-serif; margin-bottom: 6px; margin-top: 24px;">II. Capaian Tingkat Pemahaman Per Bab Pembelajaran</h4>
+  <div class="section-title">II. Capaian Pemahaman Per Bab</div>
   <table class="data-table">
     <thead>
       <tr>
-        <th style="width: 50px;">No</th>
-        <th>Mata Pelajaran &amp; Bab Pembelajaran</th>
-        <th style="width: 140px;">Tingkat Pemahaman</th>
-        <th style="width: 160px;">Kategori Evaluasi</th>
+        <th style="width: 44px; text-align: center;">No</th>
+        <th>Mata Pelajaran &amp; Bab</th>
+        <th style="width: 130px; text-align: center;">Persentase</th>
+        <th style="width: 160px;">Status Ketuntasan</th>
       </tr>
     </thead>
     <tbody>
@@ -4593,77 +4614,83 @@ export async function buildClassReportHtml(): Promise<{ fileName: string; conten
           (c, i) => `
         <tr>
           <td style="text-align: center;">${i + 1}</td>
-          <td><strong>${c.name}</strong></td>
-          <td><strong>${c.percent}%</strong></td>
-          <td>${c.percent >= 75 ? '<span class="badge-good">Tuntas (Pemahaman Tinggi)</span>' : c.percent >= 70 ? '<span class="badge-good">Tuntas (Pemahaman Baik)</span>' : '<span class="badge-warn">Perlu Remedial / Bimbingan</span>'}</td>
+          <td>${c.name}</td>
+          <td style="text-align: center;"><strong>${c.percent}%</strong></td>
+          <td>${c.percent >= 75 ? '<span class="badge-good">Tuntas (Sangat Baik)</span>' : c.percent >= 70 ? '<span class="badge-good">Tuntas (Baik)</span>' : '<span class="badge-warn">Perlu Bimbingan</span>'}</td>
         </tr>`
         )
         .join("")}
     </tbody>
   </table>
 
-  <h4 style="font-family: Arial, sans-serif; margin-bottom: 6px; margin-top: 24px;">III. Daftar Siswa Dalam Program Bimbingan Remedial</h4>
+  <div class="section-title">III. Daftar Siswa Perlu Pendampingan Belajar</div>
   <table class="data-table">
     <thead>
       <tr>
-        <th style="width: 50px;">No</th>
+        <th style="width: 44px; text-align: center;">No</th>
         <th>Nama Siswa</th>
-        <th>Materi Terkendala</th>
-        <th>Skor Kuis Terakhir</th>
-        <th>Tindakan &amp; Rekomendasi Guru</th>
+        <th>Materi Perlu Penguatan</th>
+        <th style="width: 110px; text-align: center;">Skor Kuis</th>
+        <th>Tindak Lanjut Guru</th>
       </tr>
     </thead>
     <tbody>
-      ${students
-        .map(
-          (s, i) => `
+      ${
+        students.length === 0
+          ? `<tr><td colspan="5" style="text-align: center; color: #6b7280;">Seluruh siswa telah mencapai kriteria ketuntasan.</td></tr>`
+          : students
+              .map(
+                (s, i) => `
         <tr>
           <td style="text-align: center;">${i + 1}</td>
-          <td><strong>${s.name}</strong> (Kelas 4A)</td>
+          <td><strong>${s.name}</strong></td>
           <td>${s.chapter}</td>
-          <td><span class="badge-warn">${s.score} / ${s.outOf}</span></td>
-          <td>Diberikan modul ringkasan audio penjelasan robot &amp; latihan soal dasar Level 1</td>
+          <td style="text-align: center;"><span class="badge-warn">${s.score} / ${s.outOf}</span></td>
+          <td>Pendampingan baca ulang materi inti dan latihan soal dasar bertahap</td>
         </tr>`
-        )
-        .join("")}
+              )
+              .join("")
+      }
     </tbody>
   </table>
 
-  <h4 style="font-family: Arial, sans-serif; margin-bottom: 6px; margin-top: 24px;">IV. Rekapitulasi Prestasi &amp; Keaktifan Belajar Siswa Kelas 4A</h4>
+  <div class="section-title">IV. Rekapitulasi Peringkat &amp; Keaktifan Siswa</div>
   <table class="data-table">
     <thead>
       <tr>
-        <th style="width: 80px; text-align: center;">Peringkat</th>
-        <th>NISN / Nama Lengkap Siswa</th>
-        <th style="width: 140px; text-align: center;">Skor Keaktifan (Poin)</th>
-        <th style="width: 170px;">Predikat &amp; Evaluasi</th>
+        <th style="width: 60px; text-align: center;">No</th>
+        <th>Nama Siswa &amp; NISN</th>
+        <th style="width: 100px; text-align: center;">Kelas</th>
+        <th style="width: 110px; text-align: center;">Total Poin</th>
+        <th style="width: 140px;">Predikat</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td style="text-align: center;"><strong>Peringkat 1</strong></td>
-        <td><strong>Raditya Pratama</strong> <span style="font-size: 9pt; color: #555;">(NISN: 0148291023)</span></td>
-        <td style="text-align: center;"><strong>430 Poin</strong></td>
-        <td><span class="badge-good">Sangat Memuaskan (A)</span></td>
-      </tr>
-      <tr>
-        <td style="text-align: center;">Peringkat 2</td>
-        <td><strong>Budi Santoso</strong> <span style="font-size: 9pt; color: #555;">(NISN: 0148291045)</span></td>
-        <td style="text-align: center;">360 Poin</td>
-        <td><span class="badge-good">Baik (B+)</span></td>
-      </tr>
-      <tr>
-        <td style="text-align: center;">Peringkat 3</td>
-        <td><strong>Siti Aminah</strong> <span style="font-size: 9pt; color: #555;">(NISN: 0148291078)</span></td>
-        <td style="text-align: center;">310 Poin</td>
-        <td><span class="badge-good">Baik (B)</span></td>
-      </tr>
-      <tr>
-        <td style="text-align: center;">Peringkat 4</td>
-        <td><strong>Ahmad Fauzi</strong> <span style="font-size: 9pt; color: #555;">(NISN: 0148291089)</span></td>
-        <td style="text-align: center;">270 Poin</td>
-        <td><span class="badge-good">Cukup Baik (B-)</span></td>
-      </tr>
+      ${
+        rankedStudents.length === 0
+          ? `<tr><td colspan="5" style="text-align: center; color: #6b7280;">Belum ada data siswa terdaftar.</td></tr>`
+          : rankedStudents
+              .map((u, idx) => {
+                const pts = u.gamePoints ?? u.points ?? 0;
+                const predikat =
+                  pts >= 300
+                    ? '<span class="badge-good">Sangat Baik (A)</span>'
+                    : pts >= 150
+                      ? '<span class="badge-good">Baik (B)</span>'
+                      : pts > 0
+                        ? "Cukup (C)"
+                        : "Belum Dinilai";
+                return `
+        <tr>
+          <td style="text-align: center;">${idx + 1}</td>
+          <td><strong>${u.name}</strong>${u.nimNip ? ` <span style="font-size: 8.5pt; color: #4b5563;">(NISN: ${u.nimNip})</span>` : ""}</td>
+          <td style="text-align: center;">${u.kelas || "-"}</td>
+          <td style="text-align: center;">${pts} Poin</td>
+          <td>${predikat}</td>
+        </tr>`;
+              })
+              .join("")
+      }
     </tbody>
   </table>
 
@@ -4674,7 +4701,7 @@ export async function buildClassReportHtml(): Promise<{ fileName: string; conten
       <p><strong>Hj. Sri Wahyuni, M.Pd.</strong><br />NIP. 197204151996032001</p>
     </div>
     <div class="sign-box">
-      <p>Madiun, ${dateStr}<br />Guru Kelas 4A,</p>
+      <p>Madiun, ${dateStr}<br />Guru Kelas,</p>
       <div class="space"></div>
       <p><strong>Bpk. Darmawan, S.Pd.SD</strong><br />NIP. 198506122010011012</p>
     </div>

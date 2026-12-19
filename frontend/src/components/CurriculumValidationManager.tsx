@@ -1580,60 +1580,6 @@ export default function CurriculumValidationManager() {
                   </div>
                 </div>
 
-                {/* PROMPT OTOMATIS GENERATOR GAME VIA MANUS AI ENGINE */}
-                {(() => {
-                  const targetGameType =
-                    generatedModule.gameType ||
-                    resolveGameTypeForModule(
-                      generatedModule.title,
-                      generatedModule.subject,
-                      generatedModule.id,
-                      generatedModule.ragSummary
-                    );
-                  const formatLabel =
-                    targetGameType === "matching"
-                      ? "Menjodohkan Kartu Pasangan"
-                      : targetGameType === "susunkata"
-                      ? "Susun Huruf & Kata Misteri"
-                      : targetGameType === "wheel"
-                      ? "Roda Putar Cerdas & Tantangan Bintang"
-                      : targetGameType === "ulartangga"
-                      ? "Papan Ular Tangga Edukasi"
-                      : "Petualangan Jelajah Desa 3D";
-                  const promptText =
-                    targetGameType === "matching"
-                      ? `Buat game web edukasi interaktif anak SD bertema: "${generatedModule.title}". Genre: Menjodohkan Kartu Pasangan (Memory/Matching Puzzle) dengan timer 60 detik, kombo bintang emas, dan suara riang saat cocok.`
-                      : `Buat game web petualangan interaktif anak SD bertema: "${generatedModule.title}". Genre: 3D Petualangan Jelajah Desa Adat Nusantara dengan pos misi nilai luhur, pengumpulan koin emas, dan dialog edukasi moral anak.`;
-
-                  return (
-                    <div className="bg-gradient-to-r from-indigo-50/90 via-purple-50/80 to-sky-50/90 dark:from-slate-800/90 dark:via-indigo-950/40 dark:to-slate-800/90 p-2.5 sm:p-3 rounded-xl border border-indigo-200/90 dark:border-indigo-800/80 shadow-xs space-y-1.5 transition-all">
-                      <div className="flex items-center justify-between flex-wrap gap-1.5">
-                        <span className="text-[11px] font-black text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
-                          <span className="text-xs">🎮</span>
-                          <span>Integrasi Generator Game Manus AI</span>
-                        </span>
-                        <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/80 text-indigo-800 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-700">
-                          Format: {formatLabel}
-                        </span>
-                      </div>
-
-                      <div className="bg-white/95 dark:bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-indigo-100 dark:border-indigo-900/50">
-                        <span className="text-[9px] font-black text-indigo-600 dark:text-indigo-300 uppercase tracking-wider block">
-                          Prompt Manus AI Otomatis:
-                        </span>
-                        <p className="text-[11px] text-slate-700 dark:text-slate-300 font-medium italic leading-snug line-clamp-2">
-                          "{promptText}"
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
-                        <span>⚡</span>
-                        <span>Saat divalidasi, game <strong>{formatLabel}</strong> langsung aktif di portal belajar siswa!</span>
-                      </div>
-                    </div>
-                  );
-                })()}
-
                 {/* FOOTER ACTION: VALIDASI SEKARANG */}
                 <div className="flex items-center justify-between pt-3 border-t-2 border-slate-100 dark:border-slate-800">
                   <button

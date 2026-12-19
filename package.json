@@ -6,8 +6,9 @@
   "description": "ExplainMyLesson AI - Vite + Strict TypeScript + Express - Platform Pembelajaran Adaptif",
   "scripts": {
     "dev": "concurrently \"next dev frontend --webpack\" \"tsx watch backend/server/index.ts\"",
-    "build": "next build frontend",
-    "start": "concurrently \"next start frontend\" \"cross-env NODE_ENV=production tsx backend/server/index.ts\"",
+    "build": "next build frontend --webpack",
+    "start": "node start-railway.mjs",
+    "start:legacy": "concurrently \"next start frontend\" \"cross-env NODE_ENV=production tsx backend/server/index.ts\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
