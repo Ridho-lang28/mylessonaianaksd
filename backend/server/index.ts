@@ -2852,7 +2852,7 @@ if (isProduction) {
   // SPA fallback: seluruh rute non-/api (mis. /dashboard/pelajar/kuis saat
   // di-refresh langsung oleh browser) dikembalikan ke index.html supaya
   // React Router yang menanganinya di sisi klien.
-  app.get("*", (_req: Request, res: Response) => {
+  app.use((_req: Request, res: Response) => {
     res.sendFile(path.join(distDir, "index.html"));
   });
 }
