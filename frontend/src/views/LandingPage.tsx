@@ -17,146 +17,142 @@ export default function LandingPage() {
 
   const faqs = [
     {
-      q: "Bagaimana ExplainMyLesson AI membantu anak SD belajar PKn dan Bahasa Jawa?",
-      a: "ExplainMyLesson menggunakan teknologi RAG pintar yang menyajikan materi modul Kurikulum Merdeka (seperti Sila Pancasila, Gotong Royong, Unggah-Ungguh Basa, dan Tokoh Punokawan) menjadi dongeng berpoin yang ringkas, analogi kehidupan sehari-hari, serta dibacakan langsung oleh Robot Pintar bersuara ramah.",
+      q: "Bagaimana ExplainMyLesson SD membantu anak belajar PKn dan Bahasa Jawa?",
+      a: "Materi pelajaran (seperti Sila Pancasila, Gotong Royong, Unggah-Ungguh Basa, dan Aksara Jawa) dirangkum sesuai jenjang Kelas 1 sampai Kelas 6, dilengkapi contoh sehari-hari dan tombol suara agar mudah dipahami.",
     },
     {
-      q: "Bagaimana cara kerja kuis gamifikasi dan koin emas?",
-      a: "Setiap kali siswa SD menyelesaikan bacaan modul, mendengarkan narasi robot, atau menjawab kuis adaptif (Level 1 Dasar, Level 2 Menengah, Level 3 Mahir), siswa akan mendapatkan koin emas dan naik level. Tersedia pula Papan Juara Kelas dan koleksi Lencana Prestasi untuk memotivasi anak belajar setiap hari.",
+      q: "Bagaimana cara kerja kuis dan poin belajar?",
+      a: "Setiap kali siswa membaca materi, mendengarkan narasi suara, bermain game edukasi, atau menjawab kuis (Level 1 Mudah, Level 2 Sedang, Level 3 Tantangan), siswa mendapat poin yang langsung masuk ke Tangga Juara Kelas.",
     },
     {
-      q: "Bagaimana Guru memantau pemahaman siswa dan memberikan bimbingan?",
-      a: "Bapak/Ibu Guru dapat masuk melalui Meja Guru untuk melihat grafik pemahaman per bab kelas, mendeteksi otomatis siswa yang memperoleh nilai di bawah 60 (butuh bimbingan), mengirimkan rekomendasi belajar materi ulang, serta mengekspor rekapitulasi nilai kelas ke format CSV.",
+      q: "Bagaimana Guru memantau nilai siswa?",
+      a: "Bapak/Ibu Guru dapat membuka Meja Guru untuk memvalidasi materi baru, melihat daftar nilai siswa per kelas, mengirim saran belajar ulang bagi siswa yang nilainya di bawah 60, serta mengekspor laporan resmi PDF dan CSV.",
     },
     {
-      q: "Apakah materi yang dijawab oleh AI aman dan terverifikasi dari modul resmi?",
-      a: "Sangat aman. Sistem mengunci 100% pengetahuan pada modul resmi guru sekolah dasar tanpa mengambil konten luar yang tidak terverifikasi, sehingga 0% halusinasi dan sepenuhnya sesuai dengan silabus kelas sekolah dasar.",
+      q: "Apakah materi yang ditampilkan sudah sesuai arahan guru?",
+      a: "Ya. Materi yang tampil di halaman siswa hanya modul yang sudah diperiksa dan disahkan oleh Bapak/Ibu Guru sesuai kurikulum sekolah dasar.",
     },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafafa] text-slate-900 font-sans selection:bg-blue-600 selection:text-white antialiased relative">
-      {/* 1. TOP HEADER & MODERN SAAS NAVIGATION BAR */}
-      {/* 1. TOP HEADER & MODERN NAVIGATION BAR */}
+    <div className="min-h-screen flex flex-col clay-canvas text-slate-900 font-sans selection:bg-amber-200 selection:text-slate-900 antialiased relative">
+      {/* 1. TOP CLAY NAVIGATION BAR */}
       <header
-        className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b-2 border-yellow-200 shadow-xs"
+        className="sticky top-0 z-50 bg-cream-50 border-b-2 border-cream-300"
         role="banner"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link
             to="/"
-            className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded-xl p-1"
+            className="flex items-center gap-3 group focus:outline-none rounded-xl p-1"
           >
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-yellow-400 via-pink-400 to-sky-400 p-0.5 shadow-md shadow-yellow-500/30 group-hover:scale-105 transition">
-              <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-black text-amber-600 text-xs">
-                SD
-              </div>
+            <div className="w-10 h-10 bg-amber-300 border-2 border-amber-500 clay-icon hover-clay-wiggle flex items-center justify-center font-display font-bold text-amber-950 text-sm">
+              SD
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-base font-black tracking-tight text-slate-900 group-hover:text-pink-600 transition">
+                <span className="font-display text-lg font-bold tracking-tight text-slate-900 group-hover:text-sky-700 transition-colors leading-none">
                   ExplainMyLesson
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-300 text-yellow-950 border border-yellow-400">
-                  SD Pintar
+                <span className="text-[11px] font-extrabold px-2.5 py-0.5 clay-pill bg-clay-honey text-amber-950 border border-amber-300">
+                  Kelas 1–6
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-bold -mt-0.5">
-                Pendidikan Kewarganegaraan &amp; Basa Jawa
+              <p className="text-[11px] text-slate-600 font-bold">
+                Pendidikan Pancasila &amp; Basa Jawa
               </p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               to="/login?role=pelajar"
-              className="text-xs font-black px-4 py-2 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-400 hover:from-yellow-300 hover:to-amber-300 text-yellow-950 shadow-md border-b-2 border-amber-600 transition active:translate-y-0.5 flex items-center gap-1.5"
+              className="text-xs px-4 py-2 clay-btn clay-btn-mint whitespace-nowrap"
             >
-              <span>Masuk Siswa</span>
+              Masuk Siswa
             </Link>
             <Link
               to="/login?role=pengajar"
-              className="text-xs font-black px-4 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 transition flex items-center gap-1.5"
+              className="text-xs px-4 py-2 clay-btn clay-btn-cream whitespace-nowrap"
             >
-              <span>Meja Guru</span>
+              Meja Guru
             </Link>
           </div>
         </div>
       </header>
 
-      {/* 2. HERO SECTION DENGAN PASTEL GLOW & BUBBLY THEME */}
-      <section className="relative overflow-hidden pt-12 pb-16 lg:pt-16 lg:pb-24 bg-gradient-to-b from-sky-50 via-yellow-50/40 to-white border-b-2 border-yellow-100">
-        {/* Ambient Soft Pastel Blobs */}
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[800px] h-[380px] bg-gradient-to-tr from-yellow-200/50 via-pink-200/40 to-sky-200/50 blur-3xl rounded-full pointer-events-none z-0" />
-        <div className="absolute top-1/2 -right-32 w-80 h-80 bg-purple-200/40 blur-3xl rounded-full pointer-events-none z-0" />
-        <div className="absolute top-1/3 -left-32 w-80 h-80 bg-emerald-200/40 blur-3xl rounded-full pointer-events-none z-0" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. HERO SECTION — PLASTISIN 3D (CLAYMORPHISM) */}
+      <section className="relative pt-14 pb-16 lg:pt-20 lg:pb-24 border-b-2 border-cream-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
-            {/* Announcement Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-yellow-300 shadow-sm text-yellow-950 text-xs font-black backdrop-blur-md transform -rotate-1">
-              <span>AI Peringkas Modul Adaptif Anak SD</span>
-              <span className="text-yellow-400">•</span>
-              <span className="text-pink-600">Kurikulum Merdeka Interaktif</span>
-            </div>
-
-            {/* High-Impact Display Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.18] drop-shadow-xs">
-              Meringkas Pelajaran Jadi Dongeng Adaptif &amp;{" "}
-              <span className="bg-gradient-to-r from-pink-500 via-amber-500 to-sky-500 bg-clip-text text-transparent underline decoration-wavy decoration-yellow-400">
-                Petualangan Belajar Menyenangkan
+            {/* High-Impact Rounded Headline */}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.16] animate-clay-pop">
+              Belajar PKn &amp; Bahasa Jawa Jadi Seru dan{" "}
+              <span className="inline-block bg-amber-300 text-amber-950 px-4 py-0.5 rounded-3xl border-2 border-amber-500 shadow-[0_6px_0_#D97706,inset_0_4px_8px_rgba(255,255,255,0.65)] animate-clay-float">
+                Mudah Dipahami
               </span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl font-bold leading-relaxed">
-              Ubah modul tebal PKn &amp; Bahasa Jawa menjadi <b>ringkasan adaptif ramah anak SD</b>.
-              Didongengkan langsung oleh <b>Robot Pintar Bersuara</b>, kumpulkan{" "}
-              <b>Poin Prestasi</b>, dan taklukkan kuis tantangan 3 level berhadiah capaian juara
-              kelas!
+            <p className="text-base sm:text-lg text-slate-700 max-w-2xl font-bold leading-relaxed">
+              Baca ringkasan materi sesuai jenjang <b>Kelas 1 sampai Kelas 6 SD</b>, dengarkan
+              narasi suara langsung, mainkan <b>Desa Pancasila 3D</b>, dan kumpulkan poin di kuis
+              tiga level.
             </p>
 
-            {/* Action CTAs */}
+            {/* Tactile Clay CTAs */}
             <div className="flex flex-col sm:flex-row items-center gap-4 pt-2 w-full sm:w-auto">
               <Link
                 to="/login?role=pelajar"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-yellow-950 font-black text-base shadow-xl shadow-amber-500/30 border-b-4 border-amber-600 hover:scale-105 active:translate-y-1 active:border-b-0 transition flex items-center justify-center gap-3 group"
+                className="w-full sm:w-auto px-8 py-4 clay-btn clay-btn-mint text-base flex items-center justify-center whitespace-nowrap"
               >
-                <span>Mulai Main &amp; Belajar (Siswa SD)</span>
+                Mulai Belajar Sekarang
               </Link>
               <Link
                 to="/login?role=pengajar"
-                className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 border-4 border-purple-200 text-purple-900 font-black text-sm shadow-md transition hover:scale-103 active:translate-y-0.5 flex items-center justify-center gap-2.5"
+                className="w-full sm:w-auto px-7 py-4 clay-btn clay-btn-cream text-sm flex items-center justify-center whitespace-nowrap"
               >
-                <span>Meja Guru (Upload &amp; Validasi)</span>
+                Buka Meja Guru
               </Link>
             </div>
 
-            {/* 4 Fitur Utama Highlights */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 w-full max-w-3xl">
-              <div className="bg-white p-3.5 rounded-2xl border-2 border-yellow-200 shadow-sm text-center space-y-1">
-                <span className="font-bold text-amber-500 text-sm block">01</span>
-                <p className="text-xs font-black text-slate-800">Ringkasan Adaptif</p>
-                <p className="text-[10px] text-slate-500 font-bold">
-                  Modul tebal jadi cerita ringkas
+            {/* 4 Puffy Pastel Clay Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 w-full max-w-4xl text-left">
+              <div className="clay-card-honey clay-card-hover p-4 sm:p-5 space-y-2">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-amber-300 border-2 border-amber-500 text-amber-950 font-display font-bold text-sm shadow-[inset_0_2px_4px_rgba(255,255,255,0.7)] hover-clay-wiggle">
+                  01
+                </span>
+                <p className="font-display text-sm font-bold text-amber-950">Ringkasan Materi</p>
+                <p className="text-xs text-amber-900/90 font-semibold leading-snug">
+                  Ringkas di Kelas 1–3, lengkap di Kelas 4–6
                 </p>
               </div>
-              <div className="bg-white p-3.5 rounded-2xl border-2 border-sky-200 shadow-sm text-center space-y-1">
-                <span className="font-bold text-sky-500 text-sm block">02</span>
-                <p className="text-xs font-black text-slate-800">Robot Bersuara</p>
-                <p className="text-[10px] text-slate-500 font-bold">
-                  Narasi audio ceria &amp; interaktif
+              <div className="clay-card-sky clay-card-hover p-4 sm:p-5 space-y-2">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-sky-300 border-2 border-sky-500 text-sky-950 font-display font-bold text-sm shadow-[inset_0_2px_4px_rgba(255,255,255,0.7)] hover-clay-wiggle">
+                  02
+                </span>
+                <p className="font-display text-sm font-bold text-sky-950">Narasi Suara</p>
+                <p className="text-xs text-sky-900/90 font-semibold leading-snug">
+                  Dengarkan bacaan materi langsung lewat audio
                 </p>
               </div>
-              <div className="bg-white p-3.5 rounded-2xl border-2 border-pink-200 shadow-sm text-center space-y-1">
-                <span className="font-bold text-pink-500 text-sm block">03</span>
-                <p className="text-xs font-black text-slate-800">Game Kuis 3 Level</p>
-                <p className="text-[10px] text-slate-500 font-bold">Kumpulkan koin &amp; lencana</p>
+              <div className="clay-card-mint clay-card-hover p-4 sm:p-5 space-y-2">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-emerald-300 border-2 border-emerald-500 text-emerald-950 font-display font-bold text-sm shadow-[inset_0_2px_4px_rgba(255,255,255,0.7)] hover-clay-wiggle">
+                  03
+                </span>
+                <p className="font-display text-sm font-bold text-emerald-950">Kuis &amp; Desa 3D</p>
+                <p className="text-xs text-emerald-900/90 font-semibold leading-snug">
+                  Latihan 3 level dan petualangan pos Nusantara
+                </p>
               </div>
-              <div className="bg-white p-3.5 rounded-2xl border-2 border-purple-200 shadow-sm text-center space-y-1">
-                <span className="font-bold text-purple-500 text-sm block">04</span>
-                <p className="text-xs font-black text-slate-800">Juara Kelas</p>
-                <p className="text-[10px] text-slate-500 font-bold">Leaderboard koin seru siswa</p>
+              <div className="clay-card clay-card-hover p-4 sm:p-5 space-y-2">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-amber-200 border-2 border-amber-400 text-amber-950 font-display font-bold text-sm shadow-[inset_0_2px_4px_rgba(255,255,255,0.7)] hover-clay-wiggle">
+                  04
+                </span>
+                <p className="font-display text-sm font-bold text-slate-900">Tangga Juara</p>
+                <p className="text-xs text-slate-600 font-semibold leading-snug">
+                  Pantau peringkat poin bersama teman sekelas
+                </p>
               </div>
             </div>
 
@@ -847,28 +843,28 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 8. VIBRANT CTA CALLOUT BANNER */}
-      <section className="py-20 lg:py-24 relative overflow-hidden bg-gradient-to-r from-amber-500 via-pink-500 to-indigo-600 text-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center space-y-6">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white drop-shadow-md">
-            Siap Belajar PKn &amp; Bahasa Jawa dengan Seru?
+      {/* 8. CLAY CTA CALLOUT BANNER */}
+      <section className="py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto clay-hero-sky p-8 sm:p-12 text-center text-white space-y-6">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            Ayo Mulai Belajar PKn &amp; Bahasa Jawa Hari Ini
           </h2>
-          <p className="text-white/90 text-sm sm:text-base max-w-xl mx-auto font-bold">
-            Kumpulkan poin prestasimu sekarang, dengarkan cerita ringkas, dan jadilah juara kelas di SD
-            Negeri 1 Madiun!
+          <p className="text-sky-50 text-sm sm:text-base max-w-xl mx-auto font-bold">
+            Pilih kelasmu, baca ringkasan materi, dengarkan suaranya, dan kumpulkan poin bersama
+            teman-teman SD Negeri 1 Madiun.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               to="/login?role=pelajar"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-yellow-400 hover:bg-yellow-300 text-amber-950 font-black text-sm sm:text-base shadow-xl border-b-4 border-amber-600 hover:scale-105 active:translate-y-1 active:border-b-0 transition flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-8 py-4 clay-btn clay-btn-honey text-sm sm:text-base flex items-center justify-center whitespace-nowrap"
             >
-              <span>Masuk Siswa SD (Mulai Belajar)</span>
+              Masuk Ruang Siswa
             </Link>
             <Link
               to="/login?role=pengajar"
-              className="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/20 hover:bg-white/30 backdrop-blur-md border-2 border-white text-white font-black text-sm sm:text-base transition flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-7 py-4 clay-btn clay-btn-cream text-sm sm:text-base flex items-center justify-center whitespace-nowrap"
             >
-              <span>Buka Meja Guru</span>
+              Buka Meja Guru
             </Link>
           </div>
         </div>
@@ -877,60 +873,47 @@ export default function LandingPage() {
       {/* 9. PLATFORM OVERVIEW & FOOTER */}
       <footer
         id="tentang"
-        className="py-14 bg-white border-t border-slate-200/80 text-slate-600 text-xs relative z-10"
+        className="py-12 bg-cream-100 border-t-2 border-cream-300 text-slate-600 text-xs relative z-10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="grid md:grid-cols-12 gap-8 items-center border-b border-slate-100 pb-8">
+          <div className="grid md:grid-cols-12 gap-8 items-center border-b border-cream-300 pb-8">
             <div className="md:col-span-7 space-y-2.5">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 via-pink-400 to-sky-400 flex items-center justify-center text-white font-black text-xs shadow-sm">
+                <div className="w-9 h-9 bg-amber-300 border-2 border-amber-500 clay-icon flex items-center justify-center text-amber-950 font-display font-bold text-xs">
                   SD
                 </div>
-                <span className="font-black text-slate-900 text-base tracking-tight">
+                <span className="font-display font-bold text-slate-900 text-base tracking-tight">
                   ExplainMyLesson SD
                 </span>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-300 text-yellow-950 border border-yellow-400">
-                  EdTech SD Ceria
+                <span className="text-[11px] font-extrabold px-2.5 py-0.5 clay-pill bg-clay-honey text-amber-950 border border-amber-300">
+                  Kelas 1–6
                 </span>
               </div>
-              <p className="text-slate-600 text-xs max-w-md leading-relaxed">
-                Platform Pembelajaran Adaptif Berbasis Dongeng &amp; Suara Robot Pintar dengan Kuis
-                Gamifikasi Bertingkat.
-              </p>
-              <p className="text-slate-400 text-[11px] font-medium">
-                Dirancang khusus untuk memudahkan siswa SD memahami nilai budi pekerti Pancasila dan
-                keluhuran budaya Jawa secara gembira.
+              <p className="text-slate-600 text-xs max-w-md leading-relaxed font-semibold">
+                Platform belajar interaktif untuk siswa dan guru SD pada mata pelajaran Pendidikan
+                Pancasila dan Bahasa Jawa.
               </p>
             </div>
 
             <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div className="bg-slate-50/90 hover:bg-yellow-50/40 p-4 rounded-xl border border-slate-200/80 shadow-xs transition">
-                <span className="text-[10px] text-amber-800 font-black uppercase tracking-wider bg-amber-100 px-2 py-0.5 rounded-full inline-block">
-                  Sekolah
-                </span>
-                <p className="font-black text-slate-800 text-xs mt-2">SD Negeri 1 Madiun</p>
-                <p className="text-slate-500 text-[11px] mt-0.5">Kurikulum Merdeka 🇮🇩</p>
+              <div className="clay-card-honey p-4">
+                <span className="text-[11px] text-amber-900 font-extrabold">Sekolah</span>
+                <p className="font-display font-bold text-slate-900 text-sm mt-1">SD Negeri 1 Madiun</p>
+                <p className="text-amber-900/80 text-[11px] font-semibold">Kurikulum Merdeka</p>
               </div>
-              <div className="bg-slate-50/90 hover:bg-purple-50/40 p-4 rounded-xl border border-slate-200/80 shadow-xs transition">
-                <span className="text-[10px] text-purple-800 font-black uppercase tracking-wider bg-purple-100 px-2 py-0.5 rounded-full inline-block">
-                  Bimbingan
-                </span>
-                <p className="font-black text-slate-800 text-xs mt-2">Ibu Guru Pertiwi, S.Pd.</p>
-                <p className="text-slate-500 text-[11px] mt-0.5">Guru Kelas SD</p>
+              <div className="clay-card-sky p-4">
+                <span className="text-[11px] text-sky-900 font-extrabold">Pembimbing</span>
+                <p className="font-display font-bold text-slate-900 text-sm mt-1">Ibu Guru Pertiwi, S.Pd.</p>
+                <p className="text-sky-900/80 text-[11px] font-semibold">Guru Kelas SD</p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-slate-500">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-slate-600 font-semibold">
             <div>
-              <span>Ruang Belajar Digital Siswa · </span>
-              <strong className="text-slate-800 font-semibold">SD Negeri 1 Madiun</strong>
-              <span className="text-slate-400 ml-1.5">
-                © 2026 ExplainMyLesson SD. Seluruh Hak Cipta Dilindungi.
-              </span>
-            </div>
-            <div className="text-slate-400">
-              Stack: React 18 · Vite 5 · TypeScript · Tailwind · Zustand · Web Audio API
+              <span>ExplainMyLesson SD &middot; </span>
+              <strong className="text-slate-800">SD Negeri 1 Madiun</strong>
+              <span className="text-slate-500 ml-1.5">&copy; 2026</span>
             </div>
           </div>
         </div>

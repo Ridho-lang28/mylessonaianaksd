@@ -848,49 +848,79 @@ export default function PelajarDashboardPage() {
     "Beranda Belajar";
   useDocumentTitle(`Siswa SD — ${chapterLabel}`);
 
-  return (
-    <div className="space-y-6 bg-sky-50 dark:bg-slate-950/80 min-h-screen p-4 rounded-3xl transition-colors">
-      {/* 1. KOTAK MISI SISWA (WARNA WARNI & CERIA UNTUK ANAK SD) */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-400 via-blue-400 to-indigo-400 dark:from-sky-950 dark:via-blue-950 dark:to-indigo-950 p-6 sm:p-8 text-white shadow-xl shadow-sky-300/50 dark:shadow-none border-4 border-white dark:border-slate-800">
-        {/* Dekorasi Bentuk Lucu */}
-        <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-yellow-300/30 dark:bg-yellow-500/10 rounded-full blur-xl pointer-events-none animate-pulse" />
-        <div className="absolute left-10 -top-10 w-32 h-32 bg-pink-300/30 dark:bg-pink-500/10 rounded-full blur-xl pointer-events-none" />
+  const isJuniorGradeView =
+    currentGrade.includes("1") || currentGrade.includes("2") || currentGrade.includes("3");
 
+  return (
+    <div className="space-y-6 clay-canvas min-h-screen p-4 rounded-3xl transition-colors">
+      {/* 1. KARTU SAMBUTAN SISWA (PLASTISIN 3D BIRU KONSISTEN UNTUK SEMUA KELAS) */}
+      <section className="relative overflow-hidden animate-clay-pop p-6 sm:p-8 text-white clay-hero-sky">
+        {/* Aksen Bentuk Mengambang Ringan (SVG datar, ramah anak) */}
+        {isJuniorGradeView ? (
+          <>
+            <svg
+              className="pointer-events-none select-none absolute right-6 top-4 w-12 h-12 text-yellow-200/75 animate-clay-float"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+            </svg>
+            <svg
+              className="pointer-events-none select-none absolute right-24 bottom-3 w-8 h-8 text-amber-100/60 animate-clay-float-slow"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+          </>
+        ) : (
+          <svg
+            className="pointer-events-none select-none absolute right-4 -bottom-4 w-28 h-28 text-sky-200/25 animate-clay-float-slow"
+            viewBox="0 0 120 120"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="76" cy="76" r="34" />
+            <circle cx="42" cy="86" r="22" />
+          </svg>
+        )}
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-900 dark:text-blue-200 bg-white dark:bg-slate-800 px-4 py-1.5 rounded-full shadow-sm border-2 border-sky-200 dark:border-sky-800">
-                🏫 SD Negeri 1 Madiun
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-950 bg-cream-50 px-4 py-1.5 clay-pill border-2 border-sky-200">
+                SD Negeri 1 Madiun
               </span>
-              <span className="text-xs font-black text-amber-900 bg-amber-300 dark:bg-amber-400 px-4 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm border-2 border-white dark:border-amber-300">
-                🔥 Keaktifan Belajar 7 Hari
+              <span className="text-xs font-extrabold text-amber-950 bg-amber-300 px-4 py-1.5 clay-pill border-2 border-amber-500">
+                Aktif Belajar 7 Hari
               </span>
               {registeredStudents.length > 0 && (
-                <div className="inline-flex items-center gap-2 text-xs font-black text-blue-950 dark:text-blue-100 bg-white/95 dark:bg-slate-900/95 px-3 py-1.5 rounded-full shadow-md border-2 border-sky-300 dark:border-sky-600">
-                  <span>👤 Akun:</span>
+                <div className="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950 bg-cream-50 px-3.5 py-1.5 clay-pill border-2 border-sky-200">
+                  <span>Akun:</span>
                   <select
                     aria-label="Pilih Akun Siswa"
                     value={currentStudent?.id || ""}
                     onChange={(e) => handleSwitchStudent(e.target.value)}
-                    className="bg-transparent font-black text-xs text-blue-900 dark:text-blue-200 cursor-pointer focus:outline-none"
+                    className="bg-transparent font-extrabold text-xs text-sky-900 cursor-pointer focus:outline-none"
                   >
                     {registeredStudents.map((s) => (
                       <option key={s.id} value={s.id} className="text-slate-900 bg-white">
-                        {s.name} (🎮 {s.gamePoints ?? s.points ?? 0} Poin | 📝 Kuis: {s.quizScore ?? (s.weakness ? s.weakness.score * 10 : 80)}{s.weakness?.status === "remedial" ? " - ⚠️ Remedial" : ""})
+                        {s.name} ({s.gamePoints ?? s.points ?? 0} Poin | Kuis: {s.quizScore ?? (s.weakness ? s.weakness.score * 10 : 80)}{s.weakness?.status === "remedial" ? " - Remedial" : ""})
                       </option>
                     ))}
                   </select>
                 </div>
               )}
 
-              {/* Selector Jenjang Kelas Siswa (Otomatis & Sinkron) */}
-              <div className="inline-flex items-center gap-2 text-xs font-black text-amber-950 dark:text-amber-100 bg-amber-200/95 dark:bg-amber-950/90 px-3.5 py-1.5 rounded-full shadow-md border-2 border-amber-400 dark:border-amber-600">
-                <span>🏫 Kelas:</span>
+              {/* Selector Jenjang Kelas Siswa */}
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold text-amber-950 bg-amber-300 px-3.5 py-1.5 clay-pill border-2 border-amber-500">
+                <span>Kelas:</span>
                 <select
                   aria-label="Pilih Jenjang Kelas"
                   value={currentGrade}
                   onChange={(e) => handleSwitchGrade(e.target.value)}
-                  className="bg-transparent font-black text-xs text-amber-950 dark:text-amber-200 cursor-pointer focus:outline-none"
+                  className="bg-transparent font-extrabold text-xs text-amber-950 cursor-pointer focus:outline-none"
                 >
                   <option value="Kelas 1" className="text-slate-900 bg-white">Kelas 1</option>
                   <option value="Kelas 2" className="text-slate-900 bg-white">Kelas 2</option>
@@ -902,41 +932,34 @@ export default function PelajarDashboardPage() {
               </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white drop-shadow-md">
-              Hai, {currentStudent?.name || currentStudentName}! 🎒
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              {isJuniorGradeView
+                ? `Halo Sahabat Hebat, ${currentStudent?.name || currentStudentName}!`
+                : `Hai, ${currentStudent?.name || currentStudentName}!`}
             </h1>
-            <p className="text-sm sm:text-base text-sky-50 dark:text-sky-200 max-w-xl font-bold leading-relaxed drop-shadow-sm">
-              Materi Pendidikan Kewarganegaraan (PKn) dan Bahasa Jawa terintegrasi Kurikulum
-              Merdeka. Kumpulkan poin prestasi dan raih capaian belajar terbaik!
+            <p className="text-sm sm:text-base max-w-xl font-bold leading-relaxed text-sky-50">
+              {isJuniorGradeView
+                ? "Ayo main sambil belajar PKn dan Bahasa Jawa! Baca ceritanya pelan-pelan, dengarkan suaranya, lalu kumpulkan bintang di kuis seru."
+                : "Pilih bab pelajaran PKn atau Bahasa Jawa, dengarkan narasi suaranya, lalu kumpulkan poin dari kuis dan petualangan desa."}
             </p>
           </div>
 
-          {/* Gamifikasi 2 Skor Utama: Skor Game & Skor Kuis (Rapi, Seimbang & Selaras) */}
-          <div className="flex items-center gap-3.5 sm:gap-5 bg-white/25 dark:bg-slate-800/80 backdrop-blur-md border-3 border-white/60 dark:border-slate-700 rounded-2xl px-4 sm:px-5 py-3 shadow-lg text-white">
-            {/* 🎮 Skor Game */}
+          {/* 2 Kartu Skor Utama */}
+          <div className="flex items-center gap-3.5 sm:gap-5 border-2 rounded-3xl px-4 sm:px-5 py-3.5 text-white bg-sky-700/60 border-sky-300/60">
             <div className="flex flex-col items-start gap-1 shrink-0">
-              <span className="text-[11px] font-black text-white/95 dark:text-sky-300 tracking-wider flex items-center gap-1.5 drop-shadow-xs">
-                <span>🎮</span>
-                <span>Skor Game</span>
-              </span>
+              <span className="text-xs font-extrabold text-sky-100">Skor Game</span>
               <PointsBadge value={currentStudent?.gamePoints ?? currentStudent?.points ?? totalPoints} />
             </div>
 
-            {/* Pemisah Vertikal Halus */}
-            <div className="h-9 w-0.5 bg-white/35 dark:bg-slate-700 rounded-full shrink-0" />
+            <div className="h-9 w-0.5 bg-sky-300/50 rounded-full shrink-0" />
 
-            {/* 📝 Skor Kuis */}
             <div className="flex flex-col items-start gap-1 shrink-0">
-              <span className="text-[11px] font-black text-white/95 dark:text-emerald-300 tracking-wider flex items-center gap-1.5 drop-shadow-xs">
-                <span>📝</span>
-                <span>Skor Kuis</span>
-              </span>
-              <div className="flex items-center gap-1.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-200 px-3.5 py-1 rounded-full border-2 border-emerald-400 dark:border-emerald-700 shadow-sm">
-                <span className="text-base">🎯</span>
-                <span className="text-lg font-black leading-none">
+              <span className="text-xs font-extrabold text-sky-100">Skor Kuis</span>
+              <div className="flex items-center gap-1.5 bg-emerald-200 text-emerald-950 px-3.5 py-1.5 clay-pill border-2 border-emerald-400">
+                <span className="font-display text-lg font-bold leading-none">
                   {currentStudent?.quizScore ?? (currentStudent?.weakness ? currentStudent.weakness.score * 10 : 90)}
                 </span>
-                <span className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 leading-none">
+                <span className="text-xs font-extrabold text-emerald-900 leading-none">
                   / 100
                 </span>
               </div>
@@ -1066,15 +1089,15 @@ export default function PelajarDashboardPage() {
       {/* 3. WORKSPACE: AREA BELAJAR UTAMA */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sidebar Kiri: Pilihan Pelajaran & Mode */}
-        <aside className="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border-4 border-sky-100 dark:border-slate-800 shadow-xl shadow-sky-200/40 dark:shadow-none space-y-4">
-          <div className="text-center pb-3 border-b-2 border-sky-50 dark:border-slate-800">
-            <h3 className="font-black text-lg text-sky-800 dark:text-sky-300">Materi Pelajaran Aktif 📚</h3>
-            <p className="text-xs font-bold text-sky-600 dark:text-sky-400 mt-1 flex items-center justify-center gap-1.5">
-              <span className="w-3.5 h-2.5 rounded-xs inline-flex flex-col border border-slate-300 dark:border-slate-600 shadow-2xs shrink-0 overflow-hidden">
+        <aside className="lg:col-span-4 clay-card p-6 space-y-4">
+          <div className="text-center pb-3 border-b-2 border-cream-300 dark:border-slate-800">
+            <h3 className="font-display font-bold text-xl text-sky-900 dark:text-sky-300">Materi Pelajaran Aktif</h3>
+            <p className="text-xs font-bold text-slate-600 dark:text-sky-400 mt-1 flex items-center justify-center gap-1.5">
+              <span className="w-3.5 h-2.5 rounded-xs inline-flex flex-col border border-slate-300 dark:border-slate-600 shrink-0 overflow-hidden">
                 <span className="bg-rose-600 h-1/2 w-full" />
                 <span className="bg-white h-1/2 w-full" />
               </span>
-              <span>PKn &amp; 🎭 Bahasa Jawa</span>
+              <span>Pendidikan Pancasila &amp; Bahasa Jawa</span>
             </p>
           </div>
 
@@ -1084,7 +1107,7 @@ export default function PelajarDashboardPage() {
             customActiveModule={studentActiveModule}
           />
 
-          {/* Tombol Game Edukasi Interaktif (Game 3D Seru) */}
+          {/* Tombol Game Edukasi Interaktif (Plastisin 3D) */}
           <div>
             <button
               type="button"
@@ -1092,42 +1115,50 @@ export default function PelajarDashboardPage() {
                 playClickSound();
                 setIsGameModalOpen(true);
               }}
-              className="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 hover:from-amber-600 hover:to-orange-600 text-white font-black py-3.5 px-4 rounded-2xl transition shadow-lg shadow-orange-500/25 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-between border-4 border-white dark:border-amber-600 group cursor-pointer"
+              className="w-full clay-btn clay-btn-honey py-3.5 px-4 flex items-center justify-between gap-2 cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-black text-xl shrink-0 shadow-inner">
+                <span className="w-10 h-10 rounded-xl bg-amber-200 border border-amber-500 flex items-center justify-center font-bold text-lg shrink-0">
                   {activeGameInfo.icon}
                 </span>
                 <div className="text-left min-w-0">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-yellow-100 flex items-center gap-1.5 flex-wrap">
-                    <span>Game Seru</span>
-                    <span className="bg-white/20 px-1.5 py-0.2 rounded text-[9px] font-bold">{activeGameInfo.badge} 🎵</span>
+                  <div className="text-[11px] font-bold text-amber-900 flex items-center gap-1.5 flex-wrap">
+                    <span>Game Belajar</span>
+                    <span className="bg-white/70 px-1.5 py-0.5 rounded text-[10px] font-extrabold">{activeGameInfo.badge}</span>
                   </div>
-                  <div className="text-xs sm:text-sm font-black truncate text-white">
+                  <div className="text-xs sm:text-sm font-display font-bold truncate text-amber-950">
                     {activeGameInfo.title}
                   </div>
                 </div>
               </div>
-              <span className="text-[11px] bg-white text-orange-950 font-black px-2.5 py-1 rounded-full shadow-xs shrink-0">
-                +25 Poin ⭐
+              <span className="text-[11px] bg-white text-amber-950 font-extrabold px-2.5 py-1 clay-pill border border-amber-400 shrink-0">
+                +25 Poin
               </span>
             </button>
           </div>
 
-          {/* Tombol Mulai Kuis Evaluasi */}
+          {/* Tombol Mulai Kuis Evaluasi (Plastisin 3D) */}
           <div>
             <Link
               to={`/dashboard/pelajar/kuis?chapter=${encodeURIComponent(chapter)}`}
-              className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black py-3.5 px-5 rounded-2xl transition shadow-lg shadow-emerald-500/30 hover:scale-105 active:scale-95 flex items-center justify-between border-4 border-white dark:border-emerald-600 group"
+              className="w-full clay-btn clay-btn-mint py-3.5 px-5 flex items-center justify-between gap-2"
             >
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center font-black text-base">
-                  🎮
-                </span>
-                <span className="text-sm">Mulai Kuis Tantangan 🎮</span>
-              </div>
-              <span className="text-xs bg-yellow-300 dark:bg-amber-300 text-amber-900 font-black px-3 py-1 rounded-full shadow-sm">
-                +30 Poin 🌟
+              <span className="font-display text-sm sm:text-base">Mulai Kuis Tantangan</span>
+              <span className="text-xs bg-amber-300 text-amber-950 font-extrabold px-3 py-1 clay-pill border border-amber-500 shrink-0">
+                +30 Poin
+              </span>
+            </Link>
+          </div>
+
+          {/* Tombol Ujian Kelas (Mingguan, UTS, & UAS) */}
+          <div>
+            <Link
+              to="/dashboard/pelajar/ujian"
+              className="w-full clay-btn clay-btn-sky py-3.5 px-5 flex items-center justify-between gap-2"
+            >
+              <span className="font-display text-sm sm:text-base">Ujian Kelas</span>
+              <span className="text-[11px] bg-white text-sky-950 font-extrabold px-3 py-1 clay-pill border border-sky-300 shrink-0">
+                Mingguan / UTS / UAS
               </span>
             </Link>
           </div>
@@ -1379,12 +1410,11 @@ export default function PelajarDashboardPage() {
 
         </aside>
 
-        {/* Panel Kanan: Papan Tulis AI */}
+        {/* Panel Kanan: Papan Materi */}
         <article
           id="papan-tulis-materi"
-          className="lg:col-span-8 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border-4 border-sky-100 dark:border-slate-800 shadow-xl shadow-sky-200/40 dark:shadow-none relative overflow-hidden"
+          className="lg:col-span-8 clay-card p-6 sm:p-8 relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-32 h-32 bg-sky-50 dark:bg-sky-950/20 rounded-bl-full -z-10 opacity-50" />
           <AiContentPanel
             chapterId={chapter}
             mode={mode}

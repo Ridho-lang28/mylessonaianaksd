@@ -1,6 +1,7 @@
 import ChapterProgressList from "@/components/ChapterProgressList";
 import ClassSummaryCards from "@/components/ClassSummaryCards";
 import CurriculumValidationManager from "@/components/CurriculumValidationManager";
+import ExamManager from "@/components/ExamManager";
 import StudentAccountsManager from "@/components/StudentAccountsManager";
 import InviteTeacherModal from "@/components/InviteTeacherModal";
 import ResetPointsModal from "@/components/ResetPointsModal";
@@ -128,6 +129,7 @@ export default function PengajarDashboardPage() {
       {/* 2. PUSAT VALIDASI KURIKULUM & PENGATURAN BAB PELAJARAN (KEMDIKBUD & DISDIK) */}
       <div id="section-curriculum-manager">
         <CurriculumValidationManager />
+      <ExamManager />
       </div>
 
       {/* 3. MANAJEMEN KONTROL AKUN SISWA & PRESENSI KELAS SD */}

@@ -1209,49 +1209,59 @@ export function adaptCurriculumForGrade(
   targetGrade: string
 ): ActiveCurriculumState {
   const norm = normalizeGrade(targetGrade);
-  const isLowerGrade = norm === "Kelas 1" || norm === "Kelas 2" || norm === "Kelas 3";
+  const fullSummary = baseState.ragSummary || [];
 
-  if (!isLowerGrade) {
-    // Kelas 4, 5, 6: Sajikan materi lengkap, mendalam, dan komprehensif
+  // Konfigurasi bertahap per jenjang kelas (setiap naik kelas bertambah poin & kalimat)
+  const gradeConfig: Record<string, { maxPoints: number; maxSentences: number; filterHeavy: boolean }> = {
+    "Kelas 1": { maxPoints: 3, maxSentences: 3, filterHeavy: true },
+    "Kelas 2": { maxPoints: 4, maxSentences: 3, filterHeavy: true },
+    "Kelas 3": { maxPoints: 5, maxSentences: 4, filterHeavy: true },
+    "Kelas 4": { maxPoints: 6, maxSentences: 5, filterHeavy: false },
+    "Kelas 5": { maxPoints: 7, maxSentences: 6, filterHeavy: false },
+    "Kelas 6": { maxPoints: Number.POSITIVE_INFINITY, maxSentences: Number.POSITIVE_INFINITY, filterHeavy: false },
+  };
+
+  const config = gradeConfig[norm] ?? gradeConfig["Kelas 6"]!;
+
+  // Kelas 6: sajikan seluruh materi utuh tanpa pemotongan
+  if (!Number.isFinite(config.maxPoints) && !config.filterHeavy) {
     return {
       ...baseState,
       grade: norm,
     };
   }
 
-  // Kelas 1, 2, 3: Adaptasi khusus kelas rendah (ringkas, bahasa ramah anak, 3-4 poin pokok)
-  const fullSummary = baseState.ragSummary || [];
+  let candidateSummary = config.filterHeavy
+    ? fullSummary.filter((point) => {
+        const lower = point.toLowerCase();
+        if (
+          lower.startsWith("sejarah") ||
+          lower.includes("sidang bpupki") ||
+          lower.includes("panitia sembilan") ||
+          lower.includes("kakawin") ||
+          lower.includes("konstitusi") ||
+          lower.includes("analisis pentingnya") ||
+          lower.includes("hakikat materi")
+        ) {
+          return false;
+        }
+        return true;
+      })
+    : [...fullSummary];
 
-  // Saring poin yang terlalu teknis/sejarah mendalam untuk anak kelas 1-3
-  let simplifiedSummary = fullSummary.filter((point) => {
-    const lower = point.toLowerCase();
-    if (
-      lower.startsWith("sejarah") ||
-      lower.includes("sidang bpupki") ||
-      lower.includes("panitia sembilan") ||
-      lower.includes("kakawin") ||
-      lower.includes("konstitusi") ||
-      lower.includes("analisis pentingnya") ||
-      lower.includes("hakikat materi")
-    ) {
-      return false;
-    }
-    return true;
-  });
-
-  // Jika setelah disaring terlalu sedikit, ambil 3 poin terdepan dari materi asli
-  if (simplifiedSummary.length < 2 && fullSummary.length > 0) {
-    simplifiedSummary = fullSummary.slice(0, 3);
-  } else if (simplifiedSummary.length > 4) {
-    // Batasi maksimal 3-4 poin untuk anak kelas 1-3
-    simplifiedSummary = simplifiedSummary.slice(0, 4);
+  // Jika setelah disaring terlalu sedikit, ambil dari materi asli sesuai batas kelas
+  if (candidateSummary.length < Math.min(config.maxPoints, 3) && fullSummary.length > 0) {
+    candidateSummary = fullSummary.slice(0, config.maxPoints);
+  } else if (candidateSummary.length > config.maxPoints) {
+    candidateSummary = candidateSummary.slice(0, config.maxPoints);
   }
 
-  // Sederhanakan kalimat jika ada poin yang terlalu panjang (ambil 1-2 kalimat awal)
-  const adaptedSummary = simplifiedSummary.map((point) => {
+  // Batasi jumlah kalimat per poin secara bertahap sesuai kelas
+  const adaptedSummary = candidateSummary.map((point) => {
+    if (!Number.isFinite(config.maxSentences)) return point;
     const sentences = point.split(/(?<=[.?!])\s+/);
-    if (sentences.length > 2) {
-      return sentences.slice(0, 2).join(" ");
+    if (sentences.length > config.maxSentences) {
+      return sentences.slice(0, config.maxSentences).join(" ");
     }
     return point;
   });
@@ -1259,7 +1269,7 @@ export function adaptCurriculumForGrade(
   return {
     ...baseState,
     grade: norm,
-    ragSummary: adaptedSummary.length > 0 ? adaptedSummary : fullSummary.slice(0, 3),
+    ragSummary: adaptedSummary.length > 0 ? adaptedSummary : fullSummary.slice(0, config.maxPoints),
   };
 }
 

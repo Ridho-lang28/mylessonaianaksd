@@ -182,9 +182,10 @@ describe("Curriculum Modules Persistence, Deletion & Punokawan Content Verificat
     const kls2 = getActiveCurriculumState("Kelas 2");
     const kls3 = getActiveCurriculumState("Kelas 3");
 
-    expect(kls1?.ragSummary?.length).toBeLessThanOrEqual(4);
+    // Kelas 1, 2, 3 bertahap: 3, 4, dan 5 poin maksimal
+    expect(kls1?.ragSummary?.length).toBeLessThanOrEqual(3);
     expect(kls2?.ragSummary?.length).toBeLessThanOrEqual(4);
-    expect(kls3?.ragSummary?.length).toBeLessThanOrEqual(4);
+    expect(kls3?.ragSummary?.length).toBeLessThanOrEqual(5);
 
     // Pastikan poin sejarah/konstitusi berat tersaring dari kelas rendah
     const kls1Text = kls1?.ragSummary?.join(" ") || "";
@@ -192,12 +193,12 @@ describe("Curriculum Modules Persistence, Deletion & Punokawan Content Verificat
     expect(kls1Text).not.toContain("Sidang BPUPKI");
     expect(kls1Text).toContain("Pengertian Gotong Royong");
 
-    // Kelas 4, 5, 6: Materi lengkap dan banyak (seluruh 7 poin dipertahankan)
+    // Kelas 4, 5, 6 bertahap: 6 poin, 7 poin, dan seluruh poin utuh
     const kls4 = getActiveCurriculumState("Kelas 4");
     const kls5 = getActiveCurriculumState("Kelas 5");
     const kls6 = getActiveCurriculumState("Kelas 6");
 
-    expect(kls4?.ragSummary?.length).toBe(7);
+    expect(kls4?.ragSummary?.length).toBe(6);
     expect(kls5?.ragSummary?.length).toBe(7);
     expect(kls6?.ragSummary?.length).toBe(7);
 

@@ -77,84 +77,77 @@ export default function Navbar({ role }: { role: "pelajar" | "pengajar" }) {
   }
 
   return (
-    <header className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-40 transition-colors shadow-xs">
+    <header className="bg-cream-50 dark:bg-slate-900 border-b-2 border-cream-300 dark:border-slate-800 sticky top-0 z-40 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand & Institution Info */}
         <div className="flex items-center space-x-3">
           <Link
             to="/"
-            className="flex items-center space-x-2.5 group focus:outline-none focus:ring-2 focus:ring-blue-500 rounded-lg p-0.5"
+            className="flex items-center space-x-2.5 group focus:outline-none rounded-xl p-0.5"
           >
-            <div className="w-9 h-9 min-w-9 min-h-9 max-w-9 max-h-9 shrink-0 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 p-[1px] shadow-sm shadow-blue-500/20 group-hover:shadow-blue-500/40 transition overflow-hidden">
-              <div className="w-full h-full bg-white dark:bg-slate-800 rounded-[11px] flex items-center justify-center overflow-hidden">
-                <svg
-                  className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0"
-                  width="20"
-                  height="20"
-                  style={{ width: "20px", height: "20px", maxWidth: "20px", maxHeight: "20px" }}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <title>Logo ExplainMyLesson</title>
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  />
-                </svg>
-              </div>
+            <div className="w-10 h-10 min-w-10 min-h-10 max-w-10 max-h-10 shrink-0 bg-amber-300 border-2 border-amber-500 clay-icon flex items-center justify-center overflow-hidden">
+              <svg
+                className="w-5 h-5 text-amber-950 shrink-0"
+                width="20"
+                height="20"
+                style={{ width: "20px", height: "20px", maxWidth: "20px", maxHeight: "20px" }}
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2.3}
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
+              </svg>
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-sm sm:text-base font-black tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition block leading-tight">
-                  ExplainMyLesson
-                </span>
-                <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-700">
-                  EdTech AI
-                </span>
-              </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium tracking-wide">
-                Platform Pembelajaran Adaptif
+              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-sky-400 transition-colors block leading-none">
+                ExplainMyLesson
+              </span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400 font-bold">
+                SD Negeri 1 Madiun
               </span>
             </div>
           </Link>
 
           <span
-            className={`hidden sm:inline-flex text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
+            className={`hidden sm:inline-flex text-[11px] font-extrabold px-3 py-1 clay-pill border-2 ${
               isTeacher
-                ? "bg-purple-100 dark:bg-purple-950/70 text-purple-900 dark:text-purple-300 border-purple-300 dark:border-purple-800"
-                : "bg-blue-100 dark:bg-blue-950/70 text-blue-900 dark:text-blue-300 border-blue-300 dark:border-blue-800"
+                ? "bg-clay-mint text-emerald-900 border-emerald-300"
+                : "bg-clay-sky text-sky-900 border-sky-300"
             }`}
           >
-            {isTeacher ? "👨‍🏫 Guru SD" : "👧 Siswa SD"}
+            {isTeacher ? "Guru SD" : "Siswa SD"}
           </span>
         </div>
 
-        {/* Navigation & Controls: Khusus Pelajar hanya tampil Ruang Siswa, Khusus Guru Meja Guru */}
+        {/* Navigation & Controls */}
         <nav className="flex items-center space-x-2 sm:space-x-2.5">
           {!isTeacher ? (
             <Link
               to="/dashboard/pelajar"
-              className={`text-xs font-bold px-3 py-1.5 rounded-xl transition ${
+              className={`text-xs px-3.5 py-1.5 transition-colors whitespace-nowrap ${
                 location.pathname.startsWith("/dashboard/pelajar")
-                  ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25"
-                  : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "clay-btn clay-btn-sky"
+                  : "font-bold text-slate-700 dark:text-slate-300 hover:bg-cream-200 rounded-xl"
               }`}
             >
-              Ruang Siswa 👧
+              Ruang Siswa
             </Link>
           ) : (
             <Link
               to="/dashboard/pengajar"
-              className={`text-xs font-bold px-3 py-1.5 rounded-xl transition ${
+              className={`text-xs px-3.5 py-1.5 transition-colors whitespace-nowrap ${
                 location.pathname.startsWith("/dashboard/pengajar")
-                  ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/25"
-                  : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                  ? "clay-btn clay-btn-mint"
+                  : "font-bold text-slate-700 dark:text-slate-300 hover:bg-cream-200 rounded-xl"
               }`}
             >
-              Meja Guru 👨‍🏫
+              Meja Guru
             </Link>
           )}
 

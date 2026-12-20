@@ -31,6 +31,7 @@ import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 
 const KuisAdaptifPage = lazy(() => import("@/views/KuisAdaptifPage"));
+const UjianKelasPage = lazy(() => import("@/views/UjianKelasPage"));
 const PelajarDashboardPage = lazy(() => import("@/views/PelajarDashboardPage"));
 const PengajarDashboardPage = lazy(() => import("@/views/PengajarDashboardPage"));
 const Game3DStandalonePage = lazy(() => import("@/views/Game3DStandalonePage"));
@@ -54,6 +55,7 @@ export default function App() {
             <Route index element={<DashboardIndex />} />
             <Route path="pelajar" element={<PelajarDashboardPage />} />
             <Route path="pelajar/kuis" element={<KuisAdaptifPage />} />
+            <Route path="pelajar/ujian" element={<UjianKelasPage />} />
             <Route path="pengajar" element={<PengajarDashboardPage />} />
           </Route>
         </Route>

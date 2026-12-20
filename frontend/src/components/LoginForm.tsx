@@ -158,7 +158,7 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
     <div className="space-y-4 text-slate-800">
       {/* ROLE SWITCHER TABS ATAU INFO REGISTRASI */}
       {!isRegister ? (
-        <div className="flex p-1.5 bg-sky-100 rounded-2xl border-2 border-sky-200">
+        <div className="grid grid-cols-2 gap-2.5 p-1.5 bg-cream-200 rounded-2xl border-2 border-cream-300">
           <button
             type="button"
             onClick={() => {
@@ -166,13 +166,13 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
               setRole("pelajar");
               setError(null);
             }}
-            className={`flex-1 py-2.5 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 ${
+            className={`py-2.5 px-3 text-xs rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               role === "pelajar"
-                ? "bg-yellow-300 text-yellow-950 shadow-md border-2 border-yellow-400 scale-102"
-                : "text-sky-800 hover:text-sky-950 hover:bg-white/50"
+                ? "clay-btn clay-btn-honey"
+                : "text-slate-700 font-extrabold hover:bg-cream-50/70"
             }`}
           >
-            <span>Siswa SD 👧</span>
+            <span>Siswa SD</span>
           </button>
           <button
             type="button"
@@ -181,24 +181,21 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
               setRole("pengajar");
               setError(null);
             }}
-            className={`flex-1 py-2.5 px-3 text-xs font-black rounded-xl transition-all flex items-center justify-center gap-2 ${
+            className={`py-2.5 px-3 text-xs rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               role === "pengajar"
-                ? "bg-purple-300 text-purple-950 shadow-md border-2 border-purple-400 scale-102"
-                : "text-purple-800 hover:text-purple-950 hover:bg-white/50"
+                ? "clay-btn clay-btn-sky"
+                : "text-slate-700 font-extrabold hover:bg-cream-50/70"
             }`}
           >
-            <span>Guru SD 👨‍🏫</span>
+            <span>Guru SD</span>
           </button>
         </div>
       ) : (
-        <div className="p-3 bg-amber-50 border-2 border-amber-300 rounded-2xl text-xs font-bold text-amber-900 flex items-start gap-2.5">
-          <span className="text-base">🎓</span>
-          <div>
-            <p className="font-black text-amber-950">Pendaftaran Akun Baru Khusus Siswa SD</p>
-            <p className="text-[11px] text-amber-800 font-semibold mt-0.5 leading-snug">
-              Akun Guru tidak dibuka untuk pendaftaran umum dan hanya dapat dibuat melalui fitur <b>Undang Guru</b> di Meja Guru.
-            </p>
-          </div>
+        <div className="p-3.5 clay-card-sky text-xs text-sky-950">
+          <p className="font-display font-semibold text-sm">Daftar Akun Siswa Baru</p>
+          <p className="text-[11px] text-sky-800 font-semibold mt-0.5 leading-snug">
+            Akun Guru ditambahkan melalui menu <b>Undang Guru</b> di Meja Guru.
+          </p>
         </div>
       )}
 
@@ -307,14 +304,14 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
         <button
           type="submit"
           disabled={loading !== null}
-          className="w-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-black py-3 px-4 rounded-2xl text-sm transition-all shadow-lg shadow-blue-500/30 border-b-4 border-indigo-700 active:translate-y-1 active:border-b-0 hover:scale-102 flex items-center justify-center gap-2"
+          className="w-full clay-btn clay-btn-mint disabled:opacity-60 py-3 px-4 text-sm flex items-center justify-center gap-2 cursor-pointer"
         >
           {loading === "manual" ? (
             <span>Memproses...</span>
           ) : isRegister ? (
             <span>Daftar Akun Baru</span>
           ) : (
-            <span>Masuk ke Ruang Belajar</span>
+            <span>Mulai Belajar</span>
           )}
         </button>
       </form>
@@ -329,43 +326,43 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
             setIsRegister(!isRegister);
             setError(null);
           }}
-          className="font-black text-blue-600 hover:underline"
+          className="font-extrabold text-sky-700 hover:underline cursor-pointer"
         >
           {isRegister ? "Masuk di Sini" : "Daftar Akun Baru"}
         </button>
       </div>
 
       {/* 1-CLICK DEMO LOGIN UNTUK PENGUJIAN */}
-      <div className="border-t-2 border-slate-100 pt-4 mt-4 space-y-2.5">
-        <p className="text-[11px] font-black text-slate-500 uppercase tracking-wider text-center flex items-center justify-center gap-1.5">
-          <span>Akses Cepat 1-Klik (Demo Langsung):</span>
+      <div className="border-t-2 border-dashed border-cream-300 pt-4 mt-4 space-y-2.5">
+        <p className="text-xs font-bold text-slate-600 text-center">
+          Masuk cepat untuk uji coba
         </p>
         <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             onClick={() => handleDemoAuthenticate("pelajar")}
             disabled={loading !== null}
-            className="w-full bg-yellow-300 hover:bg-yellow-400 border-2 border-yellow-500 text-yellow-950 font-black py-2.5 px-3 rounded-2xl text-xs transition-all shadow-md active:translate-y-1 hover:scale-103 flex items-center justify-center gap-1.5"
+            className="w-full clay-btn clay-btn-honey disabled:opacity-60 py-2.5 px-3 text-xs flex items-center justify-center cursor-pointer"
           >
-            <span>Demo Siswa SD 👧</span>
+            <span>Coba Siswa</span>
           </button>
           <button
             type="button"
             onClick={() => handleDemoAuthenticate("pengajar")}
             disabled={loading !== null}
-            className="w-full bg-purple-200 hover:bg-purple-300 border-2 border-purple-400 text-purple-950 font-black py-2.5 px-3 rounded-2xl text-xs transition-all shadow-md active:translate-y-1 hover:scale-103 flex items-center justify-center gap-1.5"
+            className="w-full clay-btn clay-btn-cream disabled:opacity-60 py-2.5 px-3 text-xs flex items-center justify-center cursor-pointer"
           >
-            <span>Demo Guru SD 👨‍🏫</span>
+            <span>Coba Guru</span>
           </button>
         </div>
 
-        {/* Akun Guru Resmi & Akun Siswa (Bisa langsung klik untuk auto-fill formulir) */}
-        <div className="bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-[11px] space-y-2 text-left">
-          <p className="font-extrabold text-slate-700 dark:text-slate-200">
-            {role === "pengajar" ? "👨‍🏫 Akun Guru Resmi Tersedia:" : "👧 Akun Siswa Demo Tersedia:"}
+        {/* Akun Uji Coba */}
+        <div className="bg-cream-50 p-3 rounded-2xl border-2 border-cream-300 text-[11px] space-y-2 text-left">
+          <p className="font-bold text-slate-700">
+            {role === "pengajar" ? "Contoh akun guru:" : "Contoh akun siswa:"}
           </p>
           {role === "pengajar" ? (
-            <div className="space-y-1.5 font-mono text-[10px]">
+            <div className="space-y-1.5 text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -373,14 +370,14 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
                   setPassword("guru123");
                   setRole("pengajar");
                 }}
-                className="w-full text-left p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-400 text-purple-900 dark:text-purple-300 transition flex items-center justify-between cursor-pointer shadow-2xs"
+                className="w-full text-left p-2 rounded-xl bg-white border-2 border-cream-300 hover:border-sky-400 text-slate-800 transition-colors flex items-center justify-between gap-2 cursor-pointer"
               >
-                <span>guru@gmail.com (Sandi: guru123)</span>
-                <span className="text-[9px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-sans font-bold">Auto-Isi</span>
+                <span className="truncate font-semibold">guru@gmail.com</span>
+                <span className="text-[11px] text-sky-700 font-extrabold shrink-0">Isi Otomatis</span>
               </button>
             </div>
           ) : (
-            <div className="space-y-1.5 font-mono text-[10px]">
+            <div className="space-y-1.5 text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -388,10 +385,10 @@ export default function LoginForm({ redirectTo }: { redirectTo: string | null })
                   setPassword("secret123");
                   setRole("pelajar");
                 }}
-                className="w-full text-left p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-yellow-400 text-yellow-950 dark:text-yellow-300 transition flex items-center justify-between cursor-pointer shadow-2xs"
+                className="w-full text-left p-2 rounded-xl bg-white border-2 border-cream-300 hover:border-amber-400 text-slate-800 transition-colors flex items-center justify-between gap-2 cursor-pointer"
               >
-                <span>ghandur@gmail.com (Sandi: secret123)</span>
-                <span className="text-[9px] bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded font-sans font-bold">Auto-Isi</span>
+                <span className="truncate font-semibold">ghandur@gmail.com</span>
+                <span className="text-[11px] text-amber-800 font-extrabold shrink-0">Isi Otomatis</span>
               </button>
             </div>
           )}

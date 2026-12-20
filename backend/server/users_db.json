@@ -29,15 +29,15 @@
     "institution": "SD Negeri 1 Madiun",
     "kelas": "Kelas 2",
     "noAbsen": "01",
-    "points": 360,
+    "points": 630,
     "materialScore": 0,
-    "quizScore": 100,
-    "gamePoints": 360,
+    "quizScore": 75,
+    "gamePoints": 630,
     "weakness": {
       "chapterId": "pkn-sila3",
       "chapterName": "Pendidikan Pancasila (Makna Sila Ke-3)",
       "subject": "pkn",
-      "score": 10,
+      "score": 8,
       "outOf": 10,
       "status": "tuntas",
       "message": "Luar biasa! Seluruh evaluasi belajarmu telah Tuntas Melampaui KKTP (Nilai Kuis: 100%). Pertahankan prestasimu!"
@@ -50,9 +50,15 @@
         "status": "tuntas"
       },
       "pkn-kls2-aturan": {
-        "points": 120,
-        "gamePoints": 120,
-        "quizScore": 0,
+        "points": 205,
+        "gamePoints": 205,
+        "quizScore": 75,
+        "status": "tuntas"
+      },
+      "pkn-1797773245538": {
+        "points": 65,
+        "gamePoints": 65,
+        "quizScore": 75,
         "status": "tuntas"
       }
     }
@@ -367,6 +373,24 @@
     "name": "Guru Uji 1797689758867",
     "email": "guru_uji_1797689758867@gmail.com",
     "passwordHash": "$2b$10$6kd.aUvL6VOAWQbvupG9Oua4h0QSzYPlxFIMqY08CohqJZu2PBiu2",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1797745431681",
+    "name": "Guru Uji 1797745431681",
+    "email": "guru_uji_1797745431681@gmail.com",
+    "passwordHash": "$2b$10$YhJVhuptuMfR5Iodd0.hnukkqctNOMpkrq70H8ImdQM.V53aa4LdC",
+    "role": "pengajar",
+    "nimNip": "199xxxxxxxxx",
+    "institution": "SD Negeri 1 Madiun"
+  },
+  {
+    "id": "usr_1797745475020",
+    "name": "Guru Uji 1797745475020",
+    "email": "guru_uji_1797745475020@gmail.com",
+    "passwordHash": "$2b$10$RH/K8dVg9FV4pNKFdRAjQOgaYCb6V8Nm8d6v4pfsXCJVIHsK.JgIO",
     "role": "pengajar",
     "nimNip": "199xxxxxxxxx",
     "institution": "SD Negeri 1 Madiun"

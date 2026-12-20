@@ -1,63 +1,63 @@
-// src/pages/LoginPage.tsx — Vibrant Light SaaS Auth Page (Stripe / Linear style)
-// ExplainMyLesson AI · Platform Pembelajaran RAG Adaptif
+// src/pages/LoginPage.tsx — Claymorphism Auth Page for ExplainMyLesson SD
 
 import LoginForm from "@/components/LoginForm";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Link, useSearchParams } from "react-router-dom";
 
 export default function LoginPage() {
-  useDocumentTitle("Masuk — ExplainMyLesson AI");
+  useDocumentTitle("Masuk — ExplainMyLesson SD");
   const [searchParams] = useSearchParams();
   const authError = searchParams.get("auth_error");
   const redirect = searchParams.get("redirect");
 
   return (
-    <main className="min-h-screen relative flex items-center justify-center px-4 py-10 bg-gradient-to-br from-sky-100 via-yellow-50 to-pink-100 text-slate-900 selection:bg-pink-500 selection:text-white overflow-hidden">
-      {/* Floating Playful Blobs */}
-      <div className="absolute top-10 left-10 w-72 h-72 bg-yellow-300/40 blur-3xl rounded-full pointer-events-none z-0 animate-pulse" />
-      <div className="absolute bottom-10 right-10 w-80 h-80 bg-pink-300/40 blur-3xl rounded-full pointer-events-none z-0" />
-      <div className="absolute top-1/2 -left-20 w-60 h-60 bg-sky-300/40 blur-3xl rounded-full pointer-events-none z-0" />
-
-      <div className="relative z-10 w-full max-w-md space-y-5">
-        {/* Back Link & Brand Header */}
+    <main className="min-h-screen flex items-center justify-center px-4 py-10 clay-canvas text-slate-900 selection:bg-amber-200 selection:text-slate-900">
+      <div className="w-full max-w-md space-y-6">
+        {/* Back Link & Puffy Clay Crest */}
         <div className="text-center space-y-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-black text-sky-800 bg-white/80 hover:bg-white px-4 py-1.5 rounded-full border-2 border-sky-200 shadow-sm transition hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-900 clay-btn clay-btn-cream px-4 py-2 cursor-pointer"
           >
-            <span>Kembali ke Beranda Utama</span>
+            <span>&larr; Kembali ke Beranda</span>
           </Link>
 
-          <div className="flex justify-center">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-yellow-400 via-pink-400 to-sky-400 p-1 shadow-xl shadow-yellow-500/20 transform rotate-2 hover:rotate-0 transition">
-              <div className="w-full h-full bg-white rounded-[20px] flex items-center justify-center font-black text-amber-600 text-xl">
-                SD
-              </div>
+          <div className="flex justify-center pt-2">
+            <div className="w-16 h-16 bg-amber-300 border-2 border-amber-500 clay-icon flex items-center justify-center">
+              <svg
+                className="w-8 h-8 text-amber-950"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.3}
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                />
+              </svg>
             </div>
           </div>
 
-          <div>
-            <div className="inline-block bg-yellow-300 text-yellow-950 text-[11px] font-black px-3 py-1 rounded-full border-2 border-yellow-400 shadow-xs mb-1.5 transform -rotate-1">
-              Ruang Belajar PKn &amp; Bahasa Jawa SD
-            </div>
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 drop-shadow-xs">
-              ExplainMyLesson
+          <div className="space-y-1">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              ExplainMyLesson SD
             </h1>
-            <p className="text-xs text-slate-600 font-bold mt-0.5">
-              Masuk untuk kumpulkan poin prestasi &amp; belajar bersama!
+            <p className="text-sm text-slate-600 font-semibold">
+              Belajar PKn &amp; Bahasa Jawa Kelas 1–6
             </p>
           </div>
         </div>
 
-        {/* Card Container */}
-        <div className="bg-white/95 backdrop-blur-md border-4 border-white rounded-[2rem] shadow-2xl p-6 sm:p-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-24 h-24 bg-yellow-100 rounded-bl-full -z-10 opacity-70" />
-
+        {/* Puffy Clay Form Card */}
+        <div className="clay-card p-6 sm:p-7">
           {authError && (
-            <div className="mb-4 text-xs text-amber-900 bg-amber-100 border-2 border-amber-300 rounded-2xl p-3 flex items-start gap-2.5 font-bold">
-              <span className="font-black text-amber-800">INFO</span>
+            <div className="mb-4 text-xs text-amber-950 clay-card-honey p-3.5 flex items-start gap-2 font-bold">
+              <span className="font-extrabold text-amber-900 shrink-0">Info:</span>
               <p className="leading-relaxed">
-                Sesi belajarmu sudah selesai. Yuk masuk lagi untuk melanjutkan misi!
+                Waktu belajarmu tadi sudah berakhir. Yuk masuk lagi untuk lanjut belajar.
               </p>
             </div>
           )}
@@ -65,12 +65,9 @@ export default function LoginPage() {
           <LoginForm redirectTo={redirect} />
         </div>
 
-        {/* Footer info */}
-        <div className="text-center text-xs text-slate-600 font-extrabold flex items-center justify-center gap-2">
-          <span>SD Negeri 1 Madiun</span>
-          <span>•</span>
-          <span>Kurikulum Merdeka</span>
-        </div>
+        <p className="text-center text-xs text-slate-600 font-bold">
+          SD Negeri 1 Madiun &middot; Kurikulum Merdeka
+        </p>
       </div>
     </main>
   );

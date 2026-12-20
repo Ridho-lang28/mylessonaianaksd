@@ -1,0 +1,432 @@
+{
+  "exams": [
+    {
+      "id": "exam-mingguan-pkn-1",
+      "title": "Ujian Mingguan: Gotong Royong & Hidup Rukun",
+      "type": "mingguan",
+      "subject": "pkn",
+      "grade": "Semua Kelas",
+      "durationMinutes": 15,
+      "allowRetake": true,
+      "status": "open",
+      "topic": "Gotong Royong & Persatuan",
+      "createdAt": "20 Des 2026",
+      "questions": [
+        {
+          "id": "q-1797770796457-1",
+          "question": "Semboyan bangsa Indonesia yang mengajarkan hidup rukun dalam keberagaman adalah...",
+          "options": [
+            "Tut Wuri Handayani",
+            "Bhinneka Tunggal Ika",
+            "Ing Ngarsa Sung Tuladha",
+            "Sumpah Pemuda"
+          ],
+          "correctOption": 1,
+          "explanation": "Bhinneka Tunggal Ika artinya berbeda-beda tetapi tetap satu jua."
+        },
+        {
+          "id": "q-1797770796458-2",
+          "question": "Sikap yang sesuai dengan sila ke-3 Pancasila (Persatuan Indonesia) di sekolah adalah...",
+          "options": [
+            "Mengejek teman yang berbeda daerah",
+            "Bekerja bakti membersihkan kelas bersama",
+            "Memilih teman dari satu suku saja",
+            "Berbicara sendiri saat upacara"
+          ],
+          "correctOption": 1,
+          "explanation": "Bekerja bakti bersama menumbuhkan persatuan dan gotong royong di kelas."
+        },
+        {
+          "id": "q-1797770796458-3",
+          "question": "Lambang sila ke-1 Pancasila pada perisai Garuda Pancasila adalah...",
+          "options": [
+            "Bintang emas",
+            "Rantai emas",
+            "Pohon beringin",
+            "Padi dan kapas"
+          ],
+          "correctOption": 0,
+          "explanation": "Bintang emas melambangkan Ketuhanan Yang Maha Esa (Sila ke-1)."
+        },
+        {
+          "id": "q-1797770796458-4",
+          "question": "Ketika ada teman yang sedang beribadah, sikap kita sebaiknya...",
+          "options": [
+            "Mengajak bermain keras di dekatnya",
+            "Menghormati dan tidak mengganggu",
+            "Menertawakan cara ibadahnya",
+            "Berbicara dengan suara nyaring"
+          ],
+          "correctOption": 1,
+          "explanation": "Menghormati teman yang beribadah adalah wujud toleransi sesuai Sila ke-1."
+        },
+        {
+          "id": "q-1797770796458-5",
+          "question": "Cara mengambil keputusan bersama yang baik di kelas disebut...",
+          "options": [
+            "Memaksa teman",
+            "Musyawarah mufakat",
+            "Memilih sendiri",
+            "Bertengkar dahulu"
+          ],
+          "correctOption": 1,
+          "explanation": "Musyawarah mufakat adalah penerapan Sila ke-4 Pancasila."
+        }
+      ]
+    },
+    {
+      "id": "exam-uts-bjawa-1",
+      "title": "UTS Semester Ganjil: Basa Krama & Anak Kewan",
+      "type": "uts",
+      "subject": "bjawa",
+      "grade": "Semua Kelas",
+      "durationMinutes": 25,
+      "allowRetake": false,
+      "status": "open",
+      "topic": "Basa Krama, Aksara Jawa & Anak Kewan",
+      "createdAt": "20 Des 2026",
+      "questions": [
+        {
+          "id": "q-1797770796458-1",
+          "question": "Tembung krama aluse saka tembung 'mangan' yaiku...",
+          "options": [
+            "Tilem",
+            "Dhahar",
+            "Tindak",
+            "Sare"
+          ],
+          "correctOption": 1,
+          "explanation": "Mangan (ngoko) = nedha (krama lugu) = dhahar (krama alus)."
+        },
+        {
+          "id": "q-1797770796458-2",
+          "question": "Anak kewan sapi ing Basa Jawa arane...",
+          "options": [
+            "Meri",
+            "Cemeng",
+            "Pedhet",
+            "Kuthuk"
+          ],
+          "correctOption": 2,
+          "explanation": "Anak sapi = pedhet; anak bebek = meri; anak kucing = cemeng; anak pitik = kuthuk."
+        },
+        {
+          "id": "q-1797770796458-3",
+          "question": "Yen matur marang Bapak utawa Ibu Guru, kita becike migunakake basa...",
+          "options": [
+            "Ngoko kasar",
+            "Krama alus",
+            "Basa gaul",
+            "Basa srawung kasar"
+          ],
+          "correctOption": 1,
+          "explanation": "Basa krama alus digunakake kanggo ngurmati wong sing luwih tuwa utawa guru."
+        },
+        {
+          "id": "q-1797770796458-4",
+          "question": "Jumlah aksara Jawa legena (carakan) kang wutuh yaiku...",
+          "options": [
+            "15 aksara",
+            "18 aksara",
+            "20 aksara",
+            "24 aksara"
+          ],
+          "correctOption": 2,
+          "explanation": "Aksara Jawa legena (ha na ca ra ka nganti nga) ana 20 cacahe."
+        },
+        {
+          "id": "q-1797770796458-5",
+          "question": "Tembung krama aluse saka 'turu' yaiku...",
+          "options": [
+            "Sare",
+            "Mlampah",
+            "Mirsani",
+            "Mundhut"
+          ],
+          "correctOption": 0,
+          "explanation": "Turu (ngoko) yen dikramakake alus dadi sare."
+        },
+        {
+          "id": "q-1797770796458-6",
+          "question": "Sandhangan swara kanggo ngowahi swara vokal dadi 'i' arane...",
+          "options": [
+            "Suku",
+            "Wulu",
+            "Pepet",
+            "Taling"
+          ],
+          "correctOption": 1,
+          "explanation": "Wulu ngowahi vokal dadi 'i', suku dadi 'u', pepet dadi 'e', taling dadi 'é'."
+        },
+        {
+          "id": "q-1797770796458-7",
+          "question": "Tokoh Punokawan kang dadi bapake Gareng, Petruk, lan Bagong yaiku...",
+          "options": [
+            "Arjuna",
+            "Semar",
+            "Werkudara",
+            "Nakula"
+          ],
+          "correctOption": 1,
+          "explanation": "Semar iku pepundhen lan bapake Gareng, Petruk, sarta Bagong."
+        },
+        {
+          "id": "q-1797770796458-8",
+          "question": "Anak kewan pitik ing Basa Jawa diarani...",
+          "options": [
+            "Cempe",
+            "Belo",
+            "Kuthuk",
+            "Bledug"
+          ],
+          "correctOption": 2,
+          "explanation": "Anak pitik = kuthuk; anak wedhus = cempe; anak jaran = belo; anak gajah = bledug."
+        }
+      ]
+    },
+    {
+      "id": "exam-uas-pkn-1",
+      "title": "UAS Semester Ganjil: Pancasila & Aturan Sekolah",
+      "type": "uas",
+      "subject": "pkn",
+      "grade": "Semua Kelas",
+      "durationMinutes": 40,
+      "allowRetake": false,
+      "status": "open",
+      "topic": "Seluruh Materi Semester Ganjil PKn",
+      "createdAt": "20 Des 2026",
+      "questions": [
+        {
+          "id": "q-1797770796458-1",
+          "question": "Semboyan bangsa Indonesia yang mengajarkan hidup rukun dalam keberagaman adalah...",
+          "options": [
+            "Tut Wuri Handayani",
+            "Bhinneka Tunggal Ika",
+            "Ing Ngarsa Sung Tuladha",
+            "Sumpah Pemuda"
+          ],
+          "correctOption": 1,
+          "explanation": "Bhinneka Tunggal Ika artinya berbeda-beda tetapi tetap satu jua."
+        },
+        {
+          "id": "q-1797770796458-2",
+          "question": "Sikap yang sesuai dengan sila ke-3 Pancasila (Persatuan Indonesia) di sekolah adalah...",
+          "options": [
+            "Mengejek teman yang berbeda daerah",
+            "Bekerja bakti membersihkan kelas bersama",
+            "Memilih teman dari satu suku saja",
+            "Berbicara sendiri saat upacara"
+          ],
+          "correctOption": 1,
+          "explanation": "Bekerja bakti bersama menumbuhkan persatuan dan gotong royong di kelas."
+        },
+        {
+          "id": "q-1797770796458-3",
+          "question": "Lambang sila ke-1 Pancasila pada perisai Garuda Pancasila adalah...",
+          "options": [
+            "Bintang emas",
+            "Rantai emas",
+            "Pohon beringin",
+            "Padi dan kapas"
+          ],
+          "correctOption": 0,
+          "explanation": "Bintang emas melambangkan Ketuhanan Yang Maha Esa (Sila ke-1)."
+        },
+        {
+          "id": "q-1797770796458-4",
+          "question": "Ketika ada teman yang sedang beribadah, sikap kita sebaiknya...",
+          "options": [
+            "Mengajak bermain keras di dekatnya",
+            "Menghormati dan tidak mengganggu",
+            "Menertawakan cara ibadahnya",
+            "Berbicara dengan suara nyaring"
+          ],
+          "correctOption": 1,
+          "explanation": "Menghormati teman yang beribadah adalah wujud toleransi sesuai Sila ke-1."
+        },
+        {
+          "id": "q-1797770796458-5",
+          "question": "Cara mengambil keputusan bersama yang baik di kelas disebut...",
+          "options": [
+            "Memaksa teman",
+            "Musyawarah mufakat",
+            "Memilih sendiri",
+            "Bertengkar dahulu"
+          ],
+          "correctOption": 1,
+          "explanation": "Musyawarah mufakat adalah penerapan Sila ke-4 Pancasila."
+        },
+        {
+          "id": "q-1797770796458-6",
+          "question": "Contoh kegiatan gotong royong di lingkungan rumah adalah...",
+          "options": [
+            "Membiarkan sampah menumpuk",
+            "Membantu orang tua menyapu halaman",
+            "Bermain gim sampai lupa waktu",
+            "Menonton TV saat semua bekerja"
+          ],
+          "correctOption": 1,
+          "explanation": "Membantu membersihkan rumah meringankan pekerjaan bersama."
+        },
+        {
+          "id": "q-1797770796458-7",
+          "question": "Padi dan kapas adalah lambang Pancasila untuk sila ke...",
+          "options": [
+            "Sila ke-2",
+            "Sila ke-3",
+            "Sila ke-4",
+            "Sila ke-5"
+          ],
+          "correctOption": 3,
+          "explanation": "Padi dan kapas melambangkan keadilan sosial bagi seluruh rakyat Indonesia (Sila ke-5)."
+        },
+        {
+          "id": "q-1797770796458-8",
+          "question": "Saat berjalan di dekat orang yang lebih tua, sebaiknya kita bersikap...",
+          "options": [
+            "Berlari tanpa permisi",
+            "Berbicara santun dan memberi salam",
+            "Mendorong agar cepat lewat",
+            "Diam sambil membuang muka"
+          ],
+          "correctOption": 1,
+          "explanation": "Bersikap sopan dan memberi salam mencerminkan nilai kemanusiaan dan tata krama."
+        },
+        {
+          "id": "q-1797770796458-9",
+          "question": "Jika aturan kelas sudah disepakati bersama, maka setiap siswa wajib...",
+          "options": [
+            "Mematuhinya dengan tanggung jawab",
+            "Mengikutinya saat diawasi guru saja",
+            "Melanggarnya diam-diam",
+            "Membiarkan teman lain yang patuh"
+          ],
+          "correctOption": 0,
+          "explanation": "Aturan bersama dibuat agar suasana belajar tertib dan nyaman bagi semua."
+        },
+        {
+          "id": "q-1797770796458-10",
+          "question": "Contoh hak siswa di lingkungan sekolah adalah...",
+          "options": [
+            "Membuang sampah sembarangan",
+            "Mendapat pelajaran dan bimbingan dari guru",
+            "Mencoret-coret meja kelas",
+            "Datang terlambat setiap hari"
+          ],
+          "correctOption": 1,
+          "explanation": "Mendapat pengajaran adalah hak siswa, sedangkan menjaga kebersihan adalah kewajiban."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-1797773441317",
+      "examId": "exam-uts-bjawa-1",
+      "studentId": "student-ghandur",
+      "studentName": "Ghandur Fauzan",
+      "grade": "Kelas 4",
+      "score": 75,
+      "correctCount": 6,
+      "totalQuestions": 8,
+      "passed": true,
+      "submittedAt": "20 Des 2026, 20.30",
+      "timeSpentSeconds": 50,
+      "answers": [
+        {
+          "questionId": "q-1797770796458-1",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-2",
+          "selectedOption": 2,
+          "correctOption": 2,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-3",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-4",
+          "selectedOption": 2,
+          "correctOption": 2,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-5",
+          "selectedOption": 0,
+          "correctOption": 0,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-6",
+          "selectedOption": 2,
+          "correctOption": 1,
+          "isCorrect": false
+        },
+        {
+          "questionId": "q-1797770796458-7",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-8",
+          "selectedOption": 3,
+          "correctOption": 2,
+          "isCorrect": false
+        }
+      ]
+    },
+    {
+      "id": "sub-1797771573123",
+      "examId": "exam-mingguan-pkn-1",
+      "studentId": "student-ghandur",
+      "studentName": "Ghandur Fauzan",
+      "grade": "Kelas 4",
+      "score": 100,
+      "correctCount": 5,
+      "totalQuestions": 5,
+      "passed": true,
+      "submittedAt": "20 Des 2026, 19.59",
+      "timeSpentSeconds": 48,
+      "answers": [
+        {
+          "questionId": "q-1797770796457-1",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-2",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-3",
+          "selectedOption": 0,
+          "correctOption": 0,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-4",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        },
+        {
+          "questionId": "q-1797770796458-5",
+          "selectedOption": 1,
+          "correctOption": 1,
+          "isCorrect": true
+        }
+      ]
+    }
+  ]
+}

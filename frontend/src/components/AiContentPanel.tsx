@@ -236,49 +236,41 @@ export default function AiContentPanel({
 
               {/* Badge Jenjang Kelas & Karakteristik Materi */}
               {isJuniorGrade ? (
-                <span className="text-[11px] font-black bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 text-white px-3 py-1 rounded-full shadow-sm animate-pulse flex items-center gap-1.5">
-                  <span>🌈</span>
-                  <span>{activeGrade} • Materi Ringkas &amp; Jelas</span>
+                <span className="text-[11px] font-extrabold bg-amber-300 text-amber-950 border-2 border-amber-500 px-3.5 py-1 clay-pill flex items-center gap-1.5 animate-clay-float">
+                  <span>{activeGrade} &middot; Ceria &amp; Mudah Dipahami</span>
                 </span>
               ) : (
-                <span className="text-[11px] font-black bg-slate-800 text-sky-200 border border-sky-400/40 px-3 py-1 rounded-full shadow-xs flex items-center gap-1.5">
-                  <span>📘</span>
-                  <span>{activeGrade} • Materi Mendalam &amp; Terstruktur</span>
+                <span className="text-[11px] font-extrabold bg-sky-100 text-sky-950 border-2 border-sky-300 px-3.5 py-1 clay-pill flex items-center gap-1.5">
+                  <span>{activeGrade} &middot; Ringkas &amp; Terstruktur</span>
                 </span>
               )}
             </div>
           </div>
 
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-sky-900 dark:text-sky-300 tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-sky-300 tracking-tight">
               {stripEmojis(content.title)
-                .replace(/^Ringkasan Modul & (?:Pengamalan|Trap-Trapan|Tuladha Budi Pekerti)?:?\s*/i, "Pemaparan Materi: ")
-                .replace(/^Pemaparan Materi:\s*Pemaparan Materi:\s*/i, "Pemaparan Materi: ")}
+                .replace(/^Ringkasan Modul & (?:Pengamalan|Trap-Trapan|Tuladha Budi Pekerti)?:?\s*/i, "")
+                .replace(/^Pemaparan Materi:\s*Pemaparan Materi:\s*/i, "")}
             </h2>
-            <p className="text-xs sm:text-sm font-bold text-sky-600 dark:text-sky-400 mt-0.5">
+            <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-sky-400 mt-1">
               {isJuniorGrade
-                ? "Materi ringkas, mudah dipahami, dan menyenangkan untuk adik-adik kelas awal 🎈"
-                : "Materi pembelajaran mendalam, analitis, dan soal kuis 100% bersumber dari teks di bawah ini 🎯"}
+                ? "Baca pelan-pelan ya, atau tekan tombol suara supaya langsung dibacakan."
+                : "Pahami setiap poin materi di bawah ini sebelum berlatih di kuis."}
             </p>
           </div>
 
-          {/* Jaminan Penyelarasan Kuis Khusus Kelas 4 ke Atas */}
-          {!isJuniorGrade && (
-            <div className="bg-sky-50 dark:bg-slate-800/80 border border-sky-200 dark:border-sky-800 p-2.5 rounded-xl text-xs flex items-center gap-2 text-sky-950 dark:text-sky-200 font-semibold">
-              <span className="text-base">🎯</span>
-              <span>
-                <b>Jaminan Kuis Presisi:</b> Pertanyaan kuis dibuat 100% langsung dari teks materi yang ditampilkan tanpa keluar konteks.
-              </span>
-            </div>
-          )}
-
-          {/* Maskot Animasi Interaktif Ceria Khusus Kelas 1, 2, 3 */}
+          {/* Kartu Sapaan Hangat untuk Kelas 1, 2, 3 */}
           {isJuniorGrade && (
-            <div className="bg-gradient-to-r from-yellow-100 via-pink-100 to-sky-100 dark:from-slate-800 dark:to-slate-900 border-2 border-pink-300 dark:border-pink-800 p-3 rounded-2xl flex items-center gap-3 animate-in fade-in">
-              <div className="text-3xl animate-bounce">🤖✨</div>
-              <div className="text-xs font-black text-purple-950 dark:text-purple-200 leading-snug">
-                "Halo murid pintar! Simak cerita seru dan intisari singkat di bawah ini ya! Klik tombol kartu untuk mendengarkan suara ceria!" 🌟
+            <div className="clay-card-honey p-3.5 flex items-center gap-3 animate-clay-pop">
+              <div className="w-11 h-11 rounded-2xl bg-amber-300 border-2 border-amber-500 flex items-center justify-center shrink-0 animate-clay-float-slow">
+                <svg className="w-6 h-6 text-amber-950" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                </svg>
               </div>
+              <p className="text-xs sm:text-sm font-extrabold text-amber-950 leading-snug">
+                Halo adik-adik pintar! Yuk baca poin seru di bawah ini. Kalau ada papan huruf atau gambar, klik untuk mendengar suaranya!
+              </p>
             </div>
           )}
         </div>
@@ -1368,17 +1360,18 @@ export default function AiContentPanel({
             : colors[idx % colors.length];
 
           const animationEffect = isJuniorGrade
-            ? "hover:scale-[1.02] active:scale-[0.98] animate-in fade-in zoom-in-95 shadow-md transition-transform"
-            : "transition-colors";
+            ? "clay-card-junior animate-clay-pop"
+            : "clay-card-hover animate-clay-pop";
 
           return (
             <div
               key={`${content.title}-${idx}`}
-              className={`p-4 sm:p-5 rounded-2xl border-2 ${animationEffect} ${style} relative overflow-hidden`}
+              style={{ animationDelay: `${Math.min(idx * 65, 320)}ms` }}
+              className={`p-4 sm:p-5 rounded-3xl border-2 ${animationEffect} ${style} relative overflow-hidden`}
             >
               {isJuniorGrade && (
-                <span className="absolute top-2 right-2 text-base select-none pointer-events-none opacity-40">
-                  {["⭐", "🌟", "✨", "🎈", "🎨", "🚀"][idx % 6]}
+                <span className="absolute top-3 right-3 inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-300/80 text-amber-950 font-display font-bold text-xs animate-clay-float-slow">
+                  {idx + 1}
                 </span>
               )}
               {prefix ? (

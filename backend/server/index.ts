@@ -101,6 +101,20 @@ import { SESSION_COOKIE, USER_ID_COOKIE, isValidRole, type Role } from "./sessio
 import { checkChromaHealth } from "./chroma";
 import { checkLocalLlmHealth, queryLocalLlm } from "./local_llm";
 import { synthesizeSpeech } from "./ttsService";
+import {
+  buildFallbackExamQuestions,
+  createExam,
+  deleteExam,
+  getExamById,
+  getExamResults,
+  listExams,
+  resetStudentExamAttempt,
+  submitExamAttempt,
+  updateExamStatus,
+  type ExamQuestion,
+  type ExamStatus,
+  type ExamType,
+} from "./exams";
 
 const PORT = Number(process.env.PORT ?? 4000);
 const isProduction = process.env.NODE_ENV === "production";
@@ -2840,6 +2854,199 @@ router.all("/games/manus-generate", async (req: Request, res: Response) => {
       message: `Gagal memproses generator game: ${err.message}`,
     });
   }
+});
+
+// =========================================================================
+// ENDPOINT UJIAN KELAS (Mingguan, UTS, & UAS)
+// =========================================================================
+v1Router.get("/exams", (req: Request, res: Response) => {
+  const kelas = typeof req.query.kelas === "string" ? req.query.kelas : undefined;
+  const status = typeof req.query.status === "string" ? req.query.status : undefined;
+  const type = typeof req.query.type === "string" ? req.query.type : undefined;
+  const exams = listExams({ kelas, status, type });
+  return res.json({ success: true, exams });
+});
+
+v1Router.get("/exams/results", (req: Request, res: Response) => {
+  const examId = typeof req.query.examId === "string" ? req.query.examId : undefined;
+  const studentId = typeof req.query.studentId === "string" ? req.query.studentId : undefined;
+  const results = getExamResults({ examId, studentId });
+  return res.json({ success: true, results });
+});
+
+v1Router.get("/exams/:id", (req: Request, res: Response) => {
+  const exam = getExamById(String(req.params.id));
+  if (!exam) return res.status(404).json({ success: false, message: "Ujian tidak ditemukan." });
+  return res.json({ success: true, exam });
+});
+
+v1Router.post("/exams", (req: Request, res: Response) => {
+  const body = req.body ?? {};
+  const title = typeof body.title === "string" ? body.title.trim() : "";
+  const type: ExamType =
+    body.type === "uts" || body.type === "uas" ? body.type : "mingguan";
+  const subject: "pkn" | "bjawa" = body.subject === "bjawa" ? "bjawa" : "pkn";
+  const grade = typeof body.grade === "string" && body.grade.trim() ? body.grade.trim() : "Semua Kelas";
+  const durationMinutes = Number(body.durationMinutes) || (type === "uas" ? 40 : type === "uts" ? 25 : 15);
+  const allowRetake =
+    typeof body.allowRetake === "boolean" ? body.allowRetake : type === "mingguan";
+  const status: ExamStatus =
+    body.status === "draft" || body.status === "closed" ? body.status : "open";
+  const topic = typeof body.topic === "string" ? body.topic : title;
+  const questions: ExamQuestion[] = Array.isArray(body.questions) ? body.questions : [];
+
+  if (!title) {
+    return res.status(400).json({ success: false, message: "Judul ujian wajib diisi." });
+  }
+  if (questions.length === 0) {
+    return res.status(400).json({ success: false, message: "Minimal harus ada 1 soal ujian." });
+  }
+
+  const exam = createExam({
+    title,
+    type,
+    subject,
+    grade,
+    durationMinutes,
+    allowRetake,
+    status,
+    topic,
+    questions,
+  });
+  return res.status(201).json({ success: true, exam });
+});
+
+v1Router.post("/exams/generate", async (req: Request, res: Response) => {
+  const body = req.body ?? {};
+  const type: ExamType =
+    body.type === "uts" || body.type === "uas" ? body.type : "mingguan";
+  const subject: "pkn" | "bjawa" = body.subject === "bjawa" ? "bjawa" : "pkn";
+  const grade = typeof body.grade === "string" && body.grade.trim() ? body.grade.trim() : "Kelas 4";
+  const topic = typeof body.topic === "string" && body.topic.trim()
+    ? body.topic.trim()
+    : subject === "bjawa"
+      ? "Basa Krama dan Unggah-Ungguh"
+      : "Gotong Royong dan Nilai Pancasila";
+  const count = Math.max(3, Math.min(Number(body.count) || (type === "uas" ? 10 : type === "uts" ? 8 : 5), 25));
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  let source = "fallback";
+  let questions: ExamQuestion[] = [];
+
+  if (apiKey) {
+    const typeLabel =
+      type === "uas" ? "Ujian Akhir Semester (UAS)" : type === "uts" ? "Ujian Tengah Semester (UTS)" : "Ujian Mingguan";
+    const subjectLabel = subject === "bjawa" ? "Bahasa Jawa SD" : "Pendidikan Pancasila (PKn) SD";
+    const prompt = `Buat tepat ${count} soal pilihan ganda ${typeLabel} untuk mata pelajaran ${subjectLabel} jenjang ${grade} tentang topik: "${topic}".
+Gunakan bahasa Indonesia ramah anak SD (khusus Bahasa Jawa boleh menyisipkan istilah krama/aksara yang tepat).
+Kembalikan HANYA array JSON valid tanpa markdown dengan format persis:
+[
+  {
+    "question": "Pertanyaan jelas?",
+    "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+    "correctOption": 0,
+    "explanation": "Penjelasan singkat 1 kalimat."
+  }
+]
+Pastikan nilai correctOption bervariasi antara 0, 1, 2, dan 3.`;
+
+    const models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3-flash-preview"];
+    for (const model of models) {
+      try {
+        const gRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.5, responseMimeType: "application/json" },
+            }),
+          }
+        );
+        if (!gRes.ok) continue;
+        const gData = (await gRes.json()) as any;
+        const rawText = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) continue;
+        const cleaned = String(rawText).replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          questions = parsed
+            .filter((q: any) => q?.question && Array.isArray(q?.options) && q.options.length === 4)
+            .slice(0, count)
+            .map((q: any, idx: number) => ({
+              id: `q-ai-${Date.now()}-${idx + 1}`,
+              question: String(q.question).trim(),
+              options: [
+                String(q.options[0]),
+                String(q.options[1]),
+                String(q.options[2]),
+                String(q.options[3]),
+              ] as [string, string, string, string],
+              correctOption: Math.max(0, Math.min(3, Number(q.correctOption) || 0)),
+              explanation: String(q.explanation || "Pelajari kembali ringkasan materi terkait.").trim(),
+            }));
+          if (questions.length > 0) {
+            source = model;
+            break;
+          }
+        }
+      } catch {
+        // lanjut coba model fallback
+      }
+    }
+  }
+
+  if (questions.length === 0) {
+    questions = buildFallbackExamQuestions({ type, subject, grade, topic, count });
+  }
+
+  return res.json({ success: true, source, questions });
+});
+
+v1Router.patch("/exams/:id/status", (req: Request, res: Response) => {
+  const status = req.body?.status;
+  if (status !== "draft" && status !== "open" && status !== "closed") {
+    return res.status(400).json({ success: false, message: "Status harus draft, open, atau closed." });
+  }
+  const updated = updateExamStatus(String(req.params.id), status);
+  if (!updated) return res.status(404).json({ success: false, message: "Ujian tidak ditemukan." });
+  return res.json({ success: true, exam: updated });
+});
+
+v1Router.delete("/exams/:id", (req: Request, res: Response) => {
+  const ok = deleteExam(String(req.params.id));
+  if (!ok) return res.status(404).json({ success: false, message: "Ujian tidak ditemukan." });
+  return res.json({ success: true });
+});
+
+v1Router.post("/exams/:id/submit", (req: Request, res: Response) => {
+  const body = req.body ?? {};
+  const studentId = typeof body.studentId === "string" && body.studentId.trim() ? body.studentId.trim() : "student-anon";
+  const studentName = typeof body.studentName === "string" && body.studentName.trim() ? body.studentName.trim() : "Siswa SD";
+  const grade = typeof body.grade === "string" && body.grade.trim() ? body.grade.trim() : "Kelas 4";
+  const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
+  const timeSpentSeconds = Number(body.timeSpentSeconds) || 0;
+
+  const result = submitExamAttempt({
+    examId: String(req.params.id),
+    studentId,
+    studentName,
+    grade,
+    answers,
+    timeSpentSeconds,
+  });
+
+  if (!result.ok) {
+    return res.status(result.status).json({ success: false, message: result.error });
+  }
+  return res.json({ success: true, submission: result.submission });
+});
+
+v1Router.delete("/exams/:id/results/:studentId", (req: Request, res: Response) => {
+  const ok = resetStudentExamAttempt(String(req.params.id), String(req.params.studentId));
+  if (!ok) return res.status(404).json({ success: false, message: "Data percobaan tidak ditemukan." });
+  return res.json({ success: true });
 });
 
 app.use("/api/v1", v1Router);
